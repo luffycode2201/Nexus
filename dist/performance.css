@@ -1,0 +1,103 @@
+/* Avoid animating the entire page and its nested 3D layers during navigation. */
+.multipage main,.standalone-guide{animation:none}
+.standalone-guide .guide-banner{animation:quick-reveal .16s ease-out}
+.standalone-guide{transform-origin:initial}
+.logo-stack .logo-depth{filter:none;opacity:.24}
+/* Let wheel and touch gestures reach the document instead of hidden card scrollers. */
+.catalog-grid{perspective:none}
+.game-card,.game-cover{overflow:clip;touch-action:pan-y pinch-zoom}
+.game-card{transform-style:flat}
+.game-card:hover,.game-card:focus-within{transform:translateY(-3px)}
+.game-cover:after,.game-logo,.platform-chip{pointer-events:none}
+#guide-dialog.standalone-guide{overflow:clip;touch-action:pan-y pinch-zoom}
+.welcome-note{display:flex;align-items:flex-start;gap:12px;max-width:440px;margin:0 0 25px;padding:17px 19px;border:1px solid #43572f;border-left:3px solid var(--accent);background:linear-gradient(120deg,#25321bb3,#161e12);border-radius:5px}
+.welcome-note>span{color:var(--accent);font-size:24px;line-height:1.2}
+.welcome-note h2{font-family:'DM Sans',Arial,sans-serif;font-size:17px;font-weight:700;letter-spacing:0;line-height:1.5;margin:0 0 5px}
+.hero-copy .welcome-note p{font-size:14px;color:#b5c5a4;line-height:1.7;margin:0}
+#scene:not(.fx-scene-visible) .controller-rig,.ticker:not(.fx-scene-visible)>div{animation-play-state:paused}
+#guide-banner:not(.fx-scene-visible) .logo-float,#guide-banner:not(.fx-scene-visible) .diorama-model,#guide-banner:not(.fx-scene-visible) .model-ring,#guide-banner:not(.fx-scene-visible) .model-shard,#guide-banner:not(.fx-scene-visible) .scene-atmosphere i{animation-play-state:paused}
+@keyframes quick-reveal{from{opacity:.7}to{opacity:1}}
+@media(max-width:700px){.welcome-note{margin-top:10px;margin-bottom:25px;padding:15px 16px}.welcome-note h2{font-size:16px}.hero-copy .welcome-note p{font-size:14px}.welcome-note>span{font-size:22px}}
+@media(prefers-reduced-motion:reduce){.standalone-guide .guide-banner{animation:none}}
+
+/* Native page snapshots give the pull-in depth without delaying navigation. */
+@view-transition{navigation:auto}
+::view-transition-group(root){animation-duration:.52s}
+::view-transition-old(root){animation:nexus-page-out .52s cubic-bezier(.22,1,.36,1) both;mix-blend-mode:normal}
+::view-transition-new(root){animation:nexus-page-in .52s cubic-bezier(.22,1,.36,1) both;mix-blend-mode:normal;transform-origin:50% 25%}
+@keyframes nexus-page-in{
+  0%{opacity:0;transform:perspective(1600px) translateZ(-45px) translateY(12px) rotateX(1deg);filter:brightness(1);box-shadow:inset 0 0 0 transparent}
+  25%{filter:brightness(1.13) saturate(1.08);box-shadow:inset 0 0 45px color-mix(in srgb,var(--accent) 28%,transparent)}
+  46%{filter:brightness(1);box-shadow:inset 0 0 10px color-mix(in srgb,var(--accent) 5%,transparent)}
+  68%{filter:brightness(1.08) saturate(1.05);box-shadow:inset 0 0 30px color-mix(in srgb,var(--accent) 18%,transparent)}
+  100%{opacity:1;transform:none;filter:brightness(1);box-shadow:inset 0 0 0 transparent}
+}
+@keyframes nexus-page-out{from{opacity:1;transform:none}to{opacity:0;transform:perspective(1600px) translateZ(18px)}}
+.header{view-transition-name:nexus-header}
+::view-transition-group(nexus-header){animation-duration:.52s}
+::view-transition-old(nexus-header),::view-transition-new(nexus-header){animation-duration:.32s;mix-blend-mode:normal}
+@supports not (view-transition-name:root){
+  .hero-copy,.page-heading,.standalone-guide .guide-banner{animation:nexus-page-in .52s cubic-bezier(.22,1,.36,1) both}
+}
+.header nav{perspective:700px;gap:24px}
+.header nav a{display:inline-flex;align-items:center;gap:7px;transform-style:preserve-3d;transition:transform .2s ease,color .2s ease,text-shadow .2s ease}
+.nav-icon{width:19px;height:19px;flex:none;color:var(--accent);filter:drop-shadow(0 0 4px color-mix(in srgb,var(--accent) 50%,transparent));transition:transform .2s ease,filter .2s ease}
+.header nav a:hover,.header nav a:focus-visible{transform:translateY(-3px);text-shadow:0 0 14px color-mix(in srgb,var(--accent) 50%,transparent)}
+.header nav a:hover .nav-icon,.header nav a:focus-visible .nav-icon{transform:perspective(300px) translateZ(16px) rotateY(-12deg) rotateX(8deg);filter:drop-shadow(0 0 8px var(--accent))}
+.header .logo,.header .color-menu summary,.header .button-icon{transition:transform .2s ease,filter .2s ease}
+.header .brand-mark{filter:drop-shadow(0 0 6px var(--accent))}
+.header .logo:hover,.header .logo:focus-visible{transform:perspective(500px) translateY(-2px) rotateY(-6deg);filter:drop-shadow(0 0 7px color-mix(in srgb,var(--accent) 45%,transparent))}
+.header .color-menu summary:hover,.header .color-menu summary:focus-visible,.header .button:hover .button-icon{transform:perspective(400px) translateY(-2px) scale(1.06);filter:drop-shadow(0 0 6px var(--accent))}
+.header .button-icon{color:var(--accent);text-shadow:0 0 9px var(--accent)}
+.header .nav-activated{color:var(--accent);text-shadow:0 0 16px var(--accent)}
+.header .nav-activated .nav-icon,.header .nav-activated .brand-mark,.header .nav-activated .button-icon{animation:nexus-click-glow .52s ease-in-out both}
+.header .nav-arrived .nav-icon{animation-delay:0s}
+.header summary.nav-activated{box-shadow:0 0 18px color-mix(in srgb,var(--accent) 35%,transparent)}
+@keyframes nexus-click-glow{0%,50%,100%{opacity:1;filter:drop-shadow(0 0 4px color-mix(in srgb,var(--accent) 50%,transparent));transform:none}12%,62%{opacity:.55;filter:drop-shadow(0 0 2px var(--accent));transform:scale(.98)}28%,78%{opacity:1;filter:drop-shadow(0 0 9px var(--accent)) drop-shadow(0 0 14px color-mix(in srgb,var(--accent) 60%,transparent));transform:scale(1.08)}}
+.motion-off .header .nav-activated *{animation:none!important}
+html.motion-disabled .header .nav-activated *{animation:none!important}
+html.motion-disabled::view-transition-old(root),html.motion-disabled::view-transition-new(root){animation:none}
+html.motion-disabled::view-transition-group(nexus-header),html.motion-disabled::view-transition-old(nexus-header),html.motion-disabled::view-transition-new(nexus-header){animation:none}
+.motion-off .header *{transition:none!important}
+.motion-off .header nav a:hover,.motion-off .header nav a:hover .nav-icon,.motion-off .header .logo:hover,.motion-off .header .color-menu summary:hover{transform:none}
+@media(max-width:1100px){.header nav{gap:14px}.header nav a{gap:5px}.nav-icon{width:16px;height:16px}}
+@media(prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none}.header *{transition:none!important}.header nav a:hover,.header nav a:hover .nav-icon,.header .logo:hover,.header .color-menu summary:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){::view-transition-group(nexus-header),::view-transition-old(nexus-header),::view-transition-new(nexus-header){animation:none}.header .nav-activated *{animation:none!important}}
+
+/* Scroll progress reverses naturally when scrolling back up. No layout changes. */
+@supports (animation-timeline:view()){
+  main .scroll-reveal{animation:nexus-scroll-flow 1s linear both;animation-timeline:view();animation-range:cover 0% cover 100%}
+  @keyframes nexus-scroll-flow{
+    0%{opacity:0;translate:0 26px}
+    8%{opacity:.08;translate:0 20px}
+    18%{opacity:.4;translate:0 10px}
+    28%,72%{opacity:1;translate:0 0}
+    82%{opacity:.4;translate:0 -10px}
+    92%{opacity:.08;translate:0 -20px}
+    100%{opacity:0;translate:0 -26px}
+  }
+}
+@supports not (animation-timeline:view()){
+  main .scroll-reveal{opacity:0;translate:0 26px;transition:opacity .7s ease,translate .65s cubic-bezier(.22,1,.36,1)}
+  main .scroll-reveal.scroll-in-view{opacity:1;translate:0 0}
+}
+main .scroll-reveal:focus-within,.motion-off main .scroll-reveal{animation:none;opacity:1;translate:none;transition:none}
+@media(prefers-reduced-motion:reduce){main .scroll-reveal{animation:none;opacity:1;translate:none;transition:none}}
+@media print{main .scroll-reveal{animation:none;opacity:1;translate:none}}
+
+/* A game guide pulls back into its resting position with synchronized light. */
+.game-card.game-opening{border-color:var(--accent);box-shadow:0 0 24px color-mix(in srgb,var(--accent) 45%,transparent)}
+.game-card.game-opening .game-logo{filter:drop-shadow(0 0 12px var(--accent))}
+html.game-departure::view-transition-old(root){animation:nexus-game-leave .6s cubic-bezier(.22,1,.36,1) both}
+html.game-arrival::view-transition-new(root){animation:nexus-game-enter .6s cubic-bezier(.22,1,.36,1) both;transform-origin:50% 30%}
+@keyframes nexus-game-leave{from{opacity:1;transform:none;filter:brightness(1)}30%{filter:brightness(1.12)}to{opacity:0;transform:perspective(1400px) translateZ(-70px) translateY(-8px);filter:brightness(1)}}
+@keyframes nexus-game-enter{
+  0%{opacity:0;transform:perspective(1400px) translateZ(80px) translateY(14px) rotateX(-2deg);filter:brightness(1)}
+  25%{filter:brightness(1.16) saturate(1.1);box-shadow:inset 0 0 48px color-mix(in srgb,var(--accent) 30%,transparent)}
+  45%{filter:brightness(1);box-shadow:inset 0 0 8px transparent}
+  68%{filter:brightness(1.08);box-shadow:inset 0 0 28px color-mix(in srgb,var(--accent) 20%,transparent)}
+  100%{opacity:1;transform:none;filter:brightness(1);box-shadow:inset 0 0 0 transparent}
+}
+@supports not (view-transition-name:root){html.game-arrival .standalone-guide .guide-banner{animation:nexus-game-enter .6s cubic-bezier(.22,1,.36,1) both}}
+html.motion-disabled.game-departure::view-transition-old(root),html.motion-disabled.game-arrival::view-transition-new(root),html.motion-disabled.game-arrival .guide-banner{animation:none}
+@media(prefers-reduced-motion:reduce){html.game-departure::view-transition-old(root),html.game-arrival::view-transition-new(root),html.game-arrival .guide-banner{animation:none}}

@@ -1,0 +1,12 @@
+{
+  "name": "nexus-gaming-academy",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A lightweight beginner gaming knowledge website",
+  "scripts": {
+    "start": "node server.cjs",
+    "check": "node --check dist/games.js && node --check dist/academy.js && node --check dist/app.js && node --check dist/game-effects.js && node --check dist/events-ui.js && node --check dist/event-clock.js && node --check dist/events-data.js && node --check dist/site-common.js && node --check server.cjs",
+    "test": "node --test tests/*.test.cjs",
+    "build": "node scripts/build.cjs"
+  }
+}

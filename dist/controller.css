@@ -1,0 +1,40 @@
+/* Volumetric CSS model: front, rear, and separate depth slices. */
+.hero .scene{height:600px}
+.controller-rig{inset:0 1% 160px;animation:none;will-change:auto}
+#controller{inset:auto 0;top:46%;width:100%;height:auto;aspect-ratio:600/420;translate:0 -50%;transform-style:preserve-3d;filter:none;transition:none;cursor:grab;touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none}
+#controller.is-dragging{cursor:grabbing}
+.controller-front,.controller-back,.controller-depth{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.controller-front{transform:translateZ(24px) scale(.975);backface-visibility:hidden}
+.controller-front .controller-base{display:block;filter:drop-shadow(0 6px 6px #0005)}
+.controller-back{transform:rotateY(180deg) translateZ(24px) scale(.975);backface-visibility:hidden}
+.controller-back,.controller-depth{transform-origin:50% 50%}
+.controller-depth{transform:translateZ(var(--slice)) scale(var(--bevel,1));backface-visibility:visible}
+.controller-buttons{position:absolute;inset:0;transform:translateZ(29px) scale(.975);transform-style:preserve-3d;backface-visibility:hidden;pointer-events:none}
+.controller-front .edge{display:none}
+.controller-key{position:absolute;left:var(--key-x);top:var(--key-y);width:var(--key-width);height:var(--key-height);transform:translate(-50%,-50%);padding:0;border:1px solid var(--accent);border-radius:50%;background:radial-gradient(circle at 35% 25%,#384432,#10180e 70%);color:var(--accent);display:grid;place-items:center;font-size:clamp(10px,1.4vw,18px);font-family:Arial,sans-serif;line-height:1;pointer-events:auto;backface-visibility:hidden;cursor:pointer;box-shadow:0 0 6px color-mix(in srgb,var(--accent) 55%,transparent),inset 0 0 5px color-mix(in srgb,var(--accent) 20%,transparent);text-shadow:0 0 6px var(--accent);transition:box-shadow .12s,background .12s}
+.controller-key:before{content:'';position:absolute;inset:-5px;border-radius:inherit}
+.controller-key:hover,.controller-key:focus-visible,.controller-key.is-pressed{outline:none;background:#34452b;box-shadow:0 0 10px var(--accent),0 0 24px color-mix(in srgb,var(--accent) 65%,transparent),inset 0 0 9px color-mix(in srgb,var(--accent) 35%,transparent)}
+.controller-key.is-pressed{transform:translate(-50%,-50%) scale(.9)}
+.controller-key.key-dpad{border-radius:4px;font-size:clamp(8px,1vw,12px)}
+.controller-key.key-stick{border:2px solid #617451;font-size:clamp(9px,1vw,13px);background:radial-gradient(circle at 35% 30%,#414b39,#161d12 70%);box-shadow:0 0 8px color-mix(in srgb,var(--accent) 30%,transparent),inset 0 0 0 5px #11190b}
+.controller-key.key-shoulder{border-radius:7px 7px 3px 3px;font-size:clamp(9px,1vw,13px);background:#172111}
+.controller-key.key-menu{border-radius:5px;font-size:clamp(8px,1vw,12px)}
+.lights-off .controller-key{box-shadow:none;text-shadow:none;border-color:#6a785d;color:#bdcbb0}
+.lights-off .controller-key:hover,.lights-off .controller-key:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.controller-dock{position:absolute;bottom:0;left:5%;right:3%;z-index:3}
+.controller-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.controller-tool{background:#1a2513;border:1px solid #536c3a;border-radius:5px;min-height:36px;color:#d3e1c5;padding:8px 12px;font-size:12px}
+.controller-tool:hover,.controller-tool[aria-pressed=true]{border-color:var(--accent);color:var(--accent)}
+.controller-angle{font-size:12px;color:var(--accent);font-variant-numeric:tabular-nums;margin-left:auto;min-width:34px;text-align:right}
+.controller-feedback{margin:12px 0 0;min-height:40px;font-size:12px!important;line-height:1.7;color:#a3b492;max-width:430px}
+.hero .controller-note{bottom:105px;left:5%;max-width:230px;line-height:1.5}
+.hero .controller-note small{font-size:12px;line-height:1.7;letter-spacing:0}
+.hero .color-picker{bottom:105px;right:4%}
+.hero .floating-label{top:0;right:4%}
+.controller-shadow{bottom:9%;opacity:.65}
+@media(max-width:1000px){.hero .scene{height:530px}.controller-rig{inset:5px 1% 160px}.controller-tool{padding:8px 10px}.hero .controller-note{max-width:180px;font-size:10px}.hero .controller-note small{font-size:11px}.controller-key{font-size:13px}}
+@media(max-width:700px){.hero .scene{height:470px;margin-top:35px}.controller-rig{inset:12px 0 160px}.controller-dock{left:5%;right:5%}.hero .controller-note{bottom:108px;left:5%;max-width:185px}.hero .color-picker{bottom:108px;right:6%}.hero .floating-label{top:0;font-size:9px}.controller-feedback{font-size:11px!important;min-height:40px}.controller-tool{font-size:11px;padding:8px 9px}.controller-angle{font-size:11px}.controller-key{font-size:12px}.controller-key.key-dpad{font-size:8px}.controller-key.key-stick,.controller-key.key-shoulder,.controller-key.key-menu{font-size:9px}}
+@media(prefers-reduced-motion:reduce){.controller-key{transition:none}}
+
+/* Preserve natural controller proportions at every viewport. */
+.controller-front .controller-base,.controller-back,.controller-depth{aspect-ratio:600/420;object-fit:contain}

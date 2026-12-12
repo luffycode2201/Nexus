@@ -1,0 +1,30 @@
+const fs=require('node:fs');
+const path=require('node:path');
+const crypto=require('node:crypto');
+const root=path.resolve(__dirname,'../dist');
+const shared=['theme.js','games.js','events-data.js','event-clock.js','navigation.js','training-model.js','training-ui.js','game-effects.js','events-ui.js','academy.js','scroll-motion.js','locales.js','i18n.js'];
+fs.writeFileSync(path.join(root,'academy-bundle.js'),shared.map(file=>`/* ${file} */\n${fs.readFileSync(path.join(root,file),'utf8')}`).join('\n;\n'));
+const hash=name=>crypto.createHash('sha256').update(fs.readFileSync(path.join(root,name))).digest('hex').slice(0,12);
+const pages=fs.readdirSync(root).filter(n=>n.endsWith('.html')).map(n=>path.join(root,n)).concat(fs.readdirSync(path.join(root,'games')).map(n=>path.join(root,'games',n)));
+for(const file of pages){
+  let html=fs.readFileSync(file,'utf8');
+  if(!html.includes('academy-bundle.js')){
+    html=html.replace(/<script src="\/(?:games|events-data|event-clock|game-effects|events-ui|academy)\.js" defer><\/script>/g,'');
+    html=html.replace('</body>','<script src="/academy-bundle.js" defer></script></body>');
+    // Preserve execution order: the shared features initialise before the page-specific script.
+    html=html.replace(/(<script src="\/(?:site-common|app)\.js" defer><\/script>)([\s\S]*?)(<script src="\/academy-bundle\.js" defer><\/script>)/, '$3$1$2');
+    html=html.replace(/(<script src="app\.js" defer><\/script>)([\s\S]*?)(<script src="\/academy-bundle\.js" defer><\/script>)/, '$3$1$2');
+  }
+  if(!html.includes('/fonts.css'))html=html.replace(/<link rel="stylesheet" href="\/?style\.css(?:\?[^\"]*)?">/,'<link rel="stylesheet" href="/fonts.css"><link rel="stylesheet" href="/style.css">');
+  if(!html.includes('/performance.css'))html=html.replace('</head>','<link rel="stylesheet" href="/performance.css"></head>');
+  if(!html.includes('/neon-training.css'))html=html.replace('</head>','<link rel="stylesheet" href="/neon-training.css"></head>');
+  if(!html.includes('/languages.css'))html=html.replace('</head>','<link rel="stylesheet" href="/languages.css"></head>');
+  if(path.basename(file)==='index.html'){
+    if(!html.includes('/controller.css'))html=html.replace('</head>','<link rel="stylesheet" href="/controller.css"></head>');
+    if(!html.includes('/controller.js'))html=html.replace(/(<script src="\/app\.js(?:\?[^\"]*)?" defer><\/script>)/,'<script src="/controller.js" defer></script>$1');
+  }
+  if(!html.includes('rel="preload" href="/assets/fonts/dm-sans'))html=html.replace('</head>','<link rel="preload" href="/assets/fonts/dm-sans-400-700.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/barlow-condensed-800.woff2" as="font" type="font/woff2" crossorigin></head>');
+  html=html.replace(/(href|src)="\/?(fonts\.css|style\.css|academy\.css|expansion\.css|performance\.css|neon-training\.css|languages\.css|controller\.css|controller\.js|academy-bundle\.js|app\.js|site-common\.js)(?:\?[^\"]*)?"/g,(_,attr,name)=>`${attr}="/${name}?v=${hash(name)}"`);
+  fs.writeFileSync(file,html);
+}
+console.log(`Built one shared bundle and versioned local assets for ${pages.length} pages.`);
