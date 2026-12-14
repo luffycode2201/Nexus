@@ -26,7 +26,9 @@
   menu.addEventListener('pointerdown',event=>{if(event.button===0&&event.target.closest('[data-language]'))event.preventDefault()});
   trigger.addEventListener('keydown',event=>{if(event.key==='ArrowDown'||event.key==='ArrowUp'){event.preventDefault();openMenu()}});
   menu.addEventListener('keydown',event=>{const index=options.indexOf(document.activeElement);let next=null;if(event.key==='ArrowDown'||event.key==='ArrowRight')next=(index+1)%options.length;if(event.key==='ArrowUp'||event.key==='ArrowLeft')next=(index-1+options.length)%options.length;if(event.key==='Home')next=0;if(event.key==='End')next=options.length-1;if(next!==null){event.preventDefault();options[next].focus()}if(event.key==='Escape'){event.preventDefault();event.stopPropagation();closeMenu(true)}if(event.key==='Tab')closeMenu()});
-  chooser.addEventListener('focusout',()=>queueMicrotask(()=>{if(!chooser.contains(document.activeElement))closeMenu()}));
+  // Focusout can fire before a touch-generated click, reopening the trigger.
+  // Close only once focus actually arrives outside the complete chooser.
+  document.addEventListener('focusin',event=>{if(!chooser.contains(event.target))closeMenu()});
   document.addEventListener('click',event=>{if(!chooser.contains(event.target))closeMenu()});
   window.addEventListener('resize',()=>{if(!menu.hidden)positionMenu()},{passive:true});
   let selectionTimer=0;

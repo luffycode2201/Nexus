@@ -329,6 +329,7 @@ window.NEXUS_EVENTS = {
   const icons={mobile:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M10 5h4m-3 14h2"/></svg>',pc:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 22h8m-4-5v5M2 13h20"/></svg>'};
   let platform='all',openedGame=null,opener=null;
   const dialog=q('#guide-dialog');const standalone=document.body.dataset.game;const isModal=dialog?.tagName==='DIALOG';
+  if(!dialog)return;
   let progress={};
   try{const stored=JSON.parse(localStorage.getItem('nexus-learning')||'{}');if(stored&&typeof stored==='object'&&!Array.isArray(stored))progress=stored}catch{}
   function saveProgress(){try{localStorage.setItem('nexus-learning',JSON.stringify(progress))}catch{}}
@@ -404,6 +405,21 @@ window.NEXUS_LOCALES={
     pubgpc:['Collect supplies and survive the shrinking blue zone. Begin with Basic Training and AI Training, practise recoil and leaning, and use covered routes in normal matches.','सामान जुटाएँ और सिकुड़ते नीले क्षेत्र से बचें. Basic Training और AI Training से शुरू करें, रीकॉइल और झुकना सीखें और सामान्य मैच में कवर वाले रास्ते चुनें.','பொருட்களைச் சேகரித்து சுருங்கும் நீல வலயத்திலிருந்து தப்புங்கள். Basic Training மற்றும் AI Training இல் தொடங்கி பின்னுதைப்பு, சாய்தல் ஆகியவற்றைப் பழகி பாதுகாப்பான பாதைகளில் செல்லுங்கள்.','సామగ్రి సేకరించి కుంచించుకునే బ్లూ జోన్ నుంచి బతకండి. Basic Training మరియు AI Training తో ప్రారంభించి రీకాయిల్, వంగడం సాధన చేసి సాధారణ మ్యాచ్‌లలో కవర్ ఉన్న దారుల్లో వెళ్లండి.','ಸಾಮಗ್ರಿ ಸಂಗ್ರಹಿಸಿ ಕುಗ್ಗುವ ನೀಲಿ ವಲಯದಿಂದ ಬದುಕುಳಿಯಿರಿ. Basic Training ಮತ್ತು AI Training ನಲ್ಲಿ ಆರಂಭಿಸಿ ಹಿಮ್ಮೆಟ್ಟುವಿಕೆ ಮತ್ತು ಬಾಗುವಿಕೆ ಅಭ್ಯಾಸ ಮಾಡಿ ಸಾಮಾನ್ಯ ಪಂದ್ಯಗಳಲ್ಲಿ ಸುರಕ್ಷಿತ ದಾರಿ ಬಳಸಿ.','സാധനങ്ങൾ ശേഖരിച്ച് ചുരുങ്ങുന്ന നീലമേഖലയിൽ അതിജീവിക്കൂ. Basic Training, AI Training എന്നിവയിൽ തുടങ്ങി റീകോയിലും ചാഞ്ഞുനിൽക്കലും പരിശീലിച്ച് സാധാരണ മത്സരങ്ങളിൽ മറയുള്ള വഴികൾ ഉപയോഗിക്കൂ.']
   },
   rows:[
+    ['Sign in','साइन इन करें','உள்நுழையவும்','సైన్ ఇన్ చేయండి','ಸೈನ್ ಇನ್ ಮಾಡಿ','സൈൻ ഇൻ ചെയ്യൂ'],
+    ['Sign out','साइन आउट करें','வெளியேறவும்','సైన్ అవుట్ చేయండి','ಸೈನ್ ಔಟ್ ಮಾಡಿ','സൈൻ ഔട്ട് ചെയ്യൂ'],
+    ['Create account','खाता बनाएँ','கணக்கை உருவாக்கவும்','ఖాతాను సృష్టించండి','ಖಾತೆ ತೆರೆಯಿರಿ','അക്കൗണ്ട് സൃഷ്ടിക്കൂ'],
+    ['My account','मेरा खाता','எனது கணக்கு','నా ఖాతా','ನನ್ನ ಖಾತೆ','എന്റെ അക്കൗണ്ട്'],
+    ['Admin sign-in','एडमिन साइन इन','நிர்வாகி உள்நுழைவு','అడ్మిన్ సైన్ ఇన్','ನಿರ್ವಾಹಕ ಸೈನ್ ಇನ್','അഡ്മിൻ സൈൻ ഇൻ'],
+    ['Email address','ईमेल पता','மின்னஞ்சல் முகவரி','ఇమెయిల్ చిరునామా','ಇಮೇಲ್ ವಿಳಾಸ','ഇമെയിൽ വിലാസം'],
+    ['Password','पासवर्ड','கடவுச்சொல்','పాస్‌వర్డ్','ಪಾಸ್‌ವರ್ಡ್','പാസ്‌വേഡ്'],
+    ['Confirm password','पासवर्ड दोबारा लिखें','கடவுச்சொல்லை உறுதிசெய்யவும்','పాస్‌వర్డ్ నిర్ధారించండి','ಪಾಸ್‌ವರ್ಡ್ ಖಚಿತಪಡಿಸಿ','പാസ്‌വേഡ് ഉറപ്പാക്കൂ'],
+    ['Display name','दिखने वाला नाम','காட்சிப் பெயர்','కనిపించే పేరు','ಪ್ರದರ್ಶನ ಹೆಸರು','പ്രദർശന നാമം'],
+    ['Forgot password?','पासवर्ड भूल गए?','கடவுச்சொல்லை மறந்துவிட்டீர்களா?','పాస్‌వర్డ్ మర్చిపోయారా?','ಪಾಸ್‌ವರ್ಡ್ ಮರೆತಿರಾ?','പാസ്‌വേഡ് മറന്നോ?'],
+    ['Send reset link','रीसेट लिंक भेजें','மீட்டமைப்பு இணைப்பை அனுப்பு','రీసెట్ లింక్ పంపండి','ಮರುಹೊಂದಿಸುವ ಲಿಂಕ್ ಕಳುಹಿಸಿ','റീസെറ്റ് ലിങ്ക് അയയ്ക്കൂ'],
+    ['Back to sign in','साइन इन पर वापस जाएँ','உள்நுழைவுக்குத் திரும்பவும்','సైన్ ఇన్‌కు తిరిగి వెళ్లండి','ಸೈನ್ ಇನ್‌ಗೆ ಹಿಂತಿರುಗಿ','സൈൻ ഇന്നിലേക്ക് മടങ്ങൂ'],
+    ['Update password','पासवर्ड बदलें','கடவுச்சொல்லைப் புதுப்பிக்கவும்','పాస్‌వర్డ్ మార్చండి','ಪಾಸ್‌ವರ್ಡ್ ಬದಲಿಸಿ','പാസ്‌വേഡ് മാറ്റൂ'],
+    ['New password','नया पासवर्ड','புதிய கடவுச்சொல்','కొత్త పాస్‌వర్డ్','ಹೊಸ ಪಾಸ್‌ವರ್ಡ್','പുതിയ പാസ്‌വേഡ്'],
+    ['Confirm new password','नया पासवर्ड दोबारा लिखें','புதிய கடவுச்சொல்லை உறுதிசெய்யவும்','కొత్త పాస్‌వర్డ్ నిర్ధారించండి','ಹೊಸ ಪಾಸ್‌ವರ್ಡ್ ಖಚಿತಪಡಿಸಿ','പുതിയ പാസ്‌വേഡ് ഉറപ്പാക്കൂ'],
     ['WELCOME TO','स्वागत है —','நல்வரவு —','స్వాగతం —','ಸ್ವಾಗತ —','സ്വാഗതം —'],
     ['PLAY BETTER','बेहतर खेलें','சிறப்பாக விளையாடுங்கள்','మెరుగ్గా ఆడండి','ಉತ್ತಮವಾಗಿ ಆಡಿ','മികച്ച രീതിയിൽ കളിക്കാം'],
     ['Explore 360°','360° में देखें','360° பார்க்கவும்','360° చూడండి','360° ವೀಕ್ಷಿಸಿ','360° കാണൂ'],
@@ -563,7 +579,9 @@ window.NEXUS_LOCALES={
   menu.addEventListener('pointerdown',event=>{if(event.button===0&&event.target.closest('[data-language]'))event.preventDefault()});
   trigger.addEventListener('keydown',event=>{if(event.key==='ArrowDown'||event.key==='ArrowUp'){event.preventDefault();openMenu()}});
   menu.addEventListener('keydown',event=>{const index=options.indexOf(document.activeElement);let next=null;if(event.key==='ArrowDown'||event.key==='ArrowRight')next=(index+1)%options.length;if(event.key==='ArrowUp'||event.key==='ArrowLeft')next=(index-1+options.length)%options.length;if(event.key==='Home')next=0;if(event.key==='End')next=options.length-1;if(next!==null){event.preventDefault();options[next].focus()}if(event.key==='Escape'){event.preventDefault();event.stopPropagation();closeMenu(true)}if(event.key==='Tab')closeMenu()});
-  chooser.addEventListener('focusout',()=>queueMicrotask(()=>{if(!chooser.contains(document.activeElement))closeMenu()}));
+  // Focusout can fire before a touch-generated click, reopening the trigger.
+  // Close only once focus actually arrives outside the complete chooser.
+  document.addEventListener('focusin',event=>{if(!chooser.contains(event.target))closeMenu()});
   document.addEventListener('click',event=>{if(!chooser.contains(event.target))closeMenu()});
   window.addEventListener('resize',()=>{if(!menu.hidden)positionMenu()},{passive:true});
   let selectionTimer=0;
@@ -581,4 +599,46 @@ window.NEXUS_LOCALES={
   apply(language,false);
   window.addEventListener('storage',event=>{if(event.key==='nexus-language')apply(event.newValue||'en',false)});
   window.NexusI18n={t,get language(){return language}};
+})();
+
+;
+/* auth.js */
+(() => {
+  'use strict';
+  const q=selector=>document.querySelector(selector),page=document.body.dataset.accountPage;
+  const nav=q('.header>.button');let navLabel=null;if(nav){nav.href='/auth.html';nav.classList.remove('button','small','outline');nav.classList.add('account-nav');nav.innerHTML='<svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></svg><span class="account-nav-label">Sign in</span>';navLabel=nav.querySelector('.account-nav-label');q('.header nav').append(nav)}
+  async function api(action,body){let response;try{response=await fetch('/api/auth/'+action,{method:body===undefined?'GET':'POST',credentials:'same-origin',cache:'no-store',headers:body===undefined?{}:{'Content-Type':'application/json'},...(body===undefined?{}:{body:JSON.stringify(body)}),signal:AbortSignal.timeout(20000)})}catch{throw Error('Unable to reach sign-in. Check your connection and try again.')}
+    const data=await response.json().catch(()=>({error:'The sign-in service did not respond. Please try again.'}));if(!response.ok){const error=Error(data.error||'Unable to complete this action.');error.status=response.status;throw error}return data;
+  }
+  function message(element,text,error=false){if(!element)return;element.hidden=!text;element.textContent=text;element.classList.toggle('is-error',error)}
+  function headerUser(user){if(nav){nav.href=user?'/account.html':'/auth.html';navLabel.textContent=user?'My account':'Sign in'}}
+  async function submit(form,action,status,success){if(form.dataset.busy)return;const values=Object.fromEntries(new FormData(form));if('confirmation' in values&&values.password!==values.confirmation){message(status,'The passwords do not match.',true);return}delete values.confirmation;form.dataset.busy='true';const buttons=[...form.querySelectorAll('button')];buttons.forEach(button=>button.disabled=true);form.setAttribute('aria-busy','true');message(status,'Please wait…');try{const result=await api(action,values);form.querySelectorAll('input[type=password]').forEach(input=>input.value='');message(status,result.message||'Signed in. Opening your account…');await success?.(result)}catch(error){message(status,error.message,true)}finally{delete form.dataset.busy;form.removeAttribute('aria-busy');buttons.forEach(button=>button.disabled=false)}}
+  if(page==='auth'){
+    const status=q('#auth-status'),params=new URLSearchParams(location.search);let mode='login';
+    const labels={login:['Good to see you.','Sign in with your email and password.'],signup:['Make yourself at home.','Create your account, then verify your email.'],forgot:['Back in the game.','We’ll send a link to reset your password.']};
+    function choose(next){mode=next;for(const value of ['login','signup','forgot'])q('#auth-'+value).hidden=value!==mode;q('#auth-heading').textContent=labels[mode][0];q('#auth-description').textContent=params.has('admin')&&mode==='login'?'Use the verified account reserved for the Nexus administrator.':labels[mode][1];q('.auth-tabs').hidden=mode==='forgot';document.querySelectorAll('.auth-tabs [data-auth-mode]').forEach(button=>{const active=button.dataset.authMode===mode;button.setAttribute('aria-selected',String(active));button.tabIndex=active?0:-1});message(status,'')}
+    document.querySelectorAll('[data-auth-mode]').forEach(button=>button.addEventListener('click',()=>choose(button.dataset.authMode)));
+    q('.auth-tabs').addEventListener('keydown',event=>{if(['ArrowLeft','ArrowRight','Home','End'].includes(event.key)){event.preventDefault();choose(event.key==='Home'?'login':event.key==='End'?'signup':mode==='login'?'signup':'login');q('#auth-'+mode+'-tab').focus()}});
+    q('#auth-login').addEventListener('submit',event=>{event.preventDefault();submit(event.currentTarget,'login',status,result=>{headerUser(result.user);location.assign(params.has('admin')&&result.user.role==='admin'?'/admin.html':'/account.html')})});
+    q('#auth-signup').addEventListener('submit',event=>{event.preventDefault();submit(event.currentTarget,'signup',status)});
+    q('#auth-forgot').addEventListener('submit',event=>{event.preventDefault();submit(event.currentTarget,'forgot',status)});
+    choose('login');
+    if(params.has('error'))message(status,'This email link is invalid or expired. Request a new link and open it in this browser.',true);
+    api('config').then(config=>{if(!config.configured){message(status,'Sign-in setup is not complete yet. Please try again later.',true);document.querySelectorAll('.auth-submit').forEach(button=>button.disabled=true)}}).catch(error=>message(status,error.message,true));
+  }
+  (async()=>{
+    try{
+      const {user}=await api('session');headerUser(user);
+      if(page==='account'){
+        if(!user){message(q('#account-status'),'Sign in to view your account.');q('#account-login-link').hidden=false;return}
+        q('#account-content').hidden=false;message(q('#account-status'),'');q('#account-name').textContent=user.name;q('#account-email').textContent=user.email;q('#account-role').textContent=user.role==='admin'?'Administrator':'Player';q('#admin-link').hidden=user.role!=='admin';
+        q('#sign-out').addEventListener('click',async event=>{const button=event.currentTarget;button.disabled=true;try{await api('logout',{});location.replace('/auth.html')}catch(error){message(q('#account-status'),error.message,true);button.disabled=false}});
+        q('#password-form').addEventListener('submit',event=>{event.preventDefault();submit(event.currentTarget,'password',q('#password-status'))});
+        if(new URLSearchParams(location.search).has('reset')){q('#password-section').scrollIntoView({block:'center',behavior:'instant'});q('#password-form input').focus({preventScroll:true});history.replaceState(null,'','/account.html')}
+      }
+      if(page==='admin'){
+        const data=await api('admin');q('#admin-content').hidden=false;message(q('#admin-status'),'');q('#admin-name').textContent=data.user.name;q('#admin-email').textContent=data.user.email;
+      }
+    }catch(error){if(page==='account'){message(q('#account-status'),error.message,true);q('#account-login-link').hidden=false}if(page==='admin'){message(q('#admin-status'),error.message,true);q('#admin-login-link').hidden=false}}
+  })();
 })();

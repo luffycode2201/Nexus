@@ -4,11 +4,15 @@ const path=require('node:path');
 const {gzip}=require('node:zlib');
 const {promisify}=require('node:util');
 const compress=promisify(gzip);
+const {createAuthHandler}=require('./lib/auth.cjs');
+try{process.loadEnvFile(path.join(__dirname,'.env.local'))}catch(error){if(error.code!=='ENOENT')throw error}
 const root=path.join(__dirname,'dist');
 const types={html:'text/html; charset=utf-8',css:'text/css; charset=utf-8',js:'text/javascript; charset=utf-8',svg:'image/svg+xml',webp:'image/webp',png:'image/png',jpg:'image/jpeg',jpeg:'image/jpeg',woff2:'font/woff2'};
-function createSiteServer(){
+function createSiteServer(options={}){
   const cache=new Map();
+  const auth=createAuthHandler(options);
   return http.createServer(async(req,res)=>{
+    if(req.url.startsWith('/api/auth/')){await auth(req,res);return}
     if(!['GET','HEAD'].includes(req.method)){res.writeHead(405,{Allow:'GET, HEAD'});return res.end()}
     let url,file;
     try{url=new URL(req.url,'http://localhost');file=path.resolve(root,'.'+decodeURIComponent(url.pathname==='/'?'/index.html':url.pathname))}catch{res.writeHead(400);return res.end('Bad request')}

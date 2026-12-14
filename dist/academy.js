@@ -8,6 +8,7 @@
   const icons={mobile:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M10 5h4m-3 14h2"/></svg>',pc:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 22h8m-4-5v5M2 13h20"/></svg>'};
   let platform='all',openedGame=null,opener=null;
   const dialog=q('#guide-dialog');const standalone=document.body.dataset.game;const isModal=dialog?.tagName==='DIALOG';
+  if(!dialog)return;
   let progress={};
   try{const stored=JSON.parse(localStorage.getItem('nexus-learning')||'{}');if(stored&&typeof stored==='object'&&!Array.isArray(stored))progress=stored}catch{}
   function saveProgress(){try{localStorage.setItem('nexus-learning',JSON.stringify(progress))}catch{}}

@@ -1,0 +1,39 @@
+(() => {
+  'use strict';
+  const q=selector=>document.querySelector(selector),page=document.body.dataset.accountPage;
+  const nav=q('.header>.button');let navLabel=null;if(nav){nav.href='/auth.html';nav.classList.remove('button','small','outline');nav.classList.add('account-nav');nav.innerHTML='<svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></svg><span class="account-nav-label">Sign in</span>';navLabel=nav.querySelector('.account-nav-label');q('.header nav').append(nav)}
+  async function api(action,body){let response;try{response=await fetch('/api/auth/'+action,{method:body===undefined?'GET':'POST',credentials:'same-origin',cache:'no-store',headers:body===undefined?{}:{'Content-Type':'application/json'},...(body===undefined?{}:{body:JSON.stringify(body)}),signal:AbortSignal.timeout(20000)})}catch{throw Error('Unable to reach sign-in. Check your connection and try again.')}
+    const data=await response.json().catch(()=>({error:'The sign-in service did not respond. Please try again.'}));if(!response.ok){const error=Error(data.error||'Unable to complete this action.');error.status=response.status;throw error}return data;
+  }
+  function message(element,text,error=false){if(!element)return;element.hidden=!text;element.textContent=text;element.classList.toggle('is-error',error)}
+  function headerUser(user){if(nav){nav.href=user?'/account.html':'/auth.html';navLabel.textContent=user?'My account':'Sign in'}}
+  async function submit(form,action,status,success){if(form.dataset.busy)return;const values=Object.fromEntries(new FormData(form));if('confirmation' in values&&values.password!==values.confirmation){message(status,'The passwords do not match.',true);return}delete values.confirmation;form.dataset.busy='true';const buttons=[...form.querySelectorAll('button')];buttons.forEach(button=>button.disabled=true);form.setAttribute('aria-busy','true');message(status,'Please wait…');try{const result=await api(action,values);form.querySelectorAll('input[type=password]').forEach(input=>input.value='');message(status,result.message||'Signed in. Opening your account…');await success?.(result)}catch(error){message(status,error.message,true)}finally{delete form.dataset.busy;form.removeAttribute('aria-busy');buttons.forEach(button=>button.disabled=false)}}
+  if(page==='auth'){
+    const status=q('#auth-status'),params=new URLSearchParams(location.search);let mode='login';
+    const labels={login:['Good to see you.','Sign in with your email and password.'],signup:['Make yourself at home.','Create your account, then verify your email.'],forgot:['Back in the game.','We’ll send a link to reset your password.']};
+    function choose(next){mode=next;for(const value of ['login','signup','forgot'])q('#auth-'+value).hidden=value!==mode;q('#auth-heading').textContent=labels[mode][0];q('#auth-description').textContent=params.has('admin')&&mode==='login'?'Use the verified account reserved for the Nexus administrator.':labels[mode][1];q('.auth-tabs').hidden=mode==='forgot';document.querySelectorAll('.auth-tabs [data-auth-mode]').forEach(button=>{const active=button.dataset.authMode===mode;button.setAttribute('aria-selected',String(active));button.tabIndex=active?0:-1});message(status,'')}
+    document.querySelectorAll('[data-auth-mode]').forEach(button=>button.addEventListener('click',()=>choose(button.dataset.authMode)));
+    q('.auth-tabs').addEventListener('keydown',event=>{if(['ArrowLeft','ArrowRight','Home','End'].includes(event.key)){event.preventDefault();choose(event.key==='Home'?'login':event.key==='End'?'signup':mode==='login'?'signup':'login');q('#auth-'+mode+'-tab').focus()}});
+    q('#auth-login').addEventListener('submit',event=>{event.preventDefault();submit(event.currentTarget,'login',status,result=>{headerUser(result.user);location.assign(params.has('admin')&&result.user.role==='admin'?'/admin.html':'/account.html')})});
+    q('#auth-signup').addEventListener('submit',event=>{event.preventDefault();submit(event.currentTarget,'signup',status)});
+    q('#auth-forgot').addEventListener('submit',event=>{event.preventDefault();submit(event.currentTarget,'forgot',status)});
+    choose('login');
+    if(params.has('error'))message(status,'This email link is invalid or expired. Request a new link and open it in this browser.',true);
+    api('config').then(config=>{if(!config.configured){message(status,'Sign-in setup is not complete yet. Please try again later.',true);document.querySelectorAll('.auth-submit').forEach(button=>button.disabled=true)}}).catch(error=>message(status,error.message,true));
+  }
+  (async()=>{
+    try{
+      const {user}=await api('session');headerUser(user);
+      if(page==='account'){
+        if(!user){message(q('#account-status'),'Sign in to view your account.');q('#account-login-link').hidden=false;return}
+        q('#account-content').hidden=false;message(q('#account-status'),'');q('#account-name').textContent=user.name;q('#account-email').textContent=user.email;q('#account-role').textContent=user.role==='admin'?'Administrator':'Player';q('#admin-link').hidden=user.role!=='admin';
+        q('#sign-out').addEventListener('click',async event=>{const button=event.currentTarget;button.disabled=true;try{await api('logout',{});location.replace('/auth.html')}catch(error){message(q('#account-status'),error.message,true);button.disabled=false}});
+        q('#password-form').addEventListener('submit',event=>{event.preventDefault();submit(event.currentTarget,'password',q('#password-status'))});
+        if(new URLSearchParams(location.search).has('reset')){q('#password-section').scrollIntoView({block:'center',behavior:'instant'});q('#password-form input').focus({preventScroll:true});history.replaceState(null,'','/account.html')}
+      }
+      if(page==='admin'){
+        const data=await api('admin');q('#admin-content').hidden=false;message(q('#admin-status'),'');q('#admin-name').textContent=data.user.name;q('#admin-email').textContent=data.user.email;
+      }
+    }catch(error){if(page==='account'){message(q('#account-status'),error.message,true);q('#account-login-link').hidden=false}if(page==='admin'){message(q('#admin-status'),error.message,true);q('#admin-login-link').hidden=false}}
+  })();
+})();
