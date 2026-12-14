@@ -36,7 +36,17 @@ Open `/auth.html` to create an account. Open verification and recovery links in 
 
 The sole administrator is the **verified** account whose email is `nithinkochutharayil@gmail.com`. Register that email, verify it, and sign in to open `/admin.html`. Supabase enforces unique email identities. There is no public role selector or promotion API. The server independently verifies identity before every admin response. Optionally set `NEXUS_ADMIN_USER_ID` to that user's single UUID to pin the role to both email and ID; malformed or multiple UUIDs fail closed. If the admin changes their email, access is removed.
 
-The admin page currently provides a protected account and access-policy view; content editing and user-management actions are not implemented. Game IDs and training plans remain local to the browser and are not synchronized to accounts. Basic per-instance request throttling supplements Supabase's provider-side limits; production deployments should also enable the platform's distributed abuse controls.
+The admin page provides the community review queue as well as a protected account view. Game IDs and training plans remain local to the browser and are not synchronized to accounts. Basic per-instance request throttling supplements Supabase's provider-side limits.
+
+## Community pictures and moderation
+
+Run `supabase/migrations/20261215_community_feed.sql`, then `supabase/migrations/20261215_community_pictures.sql` in the Nexus Supabase SQL editor. Deploying the frontend does not apply these migrations. The media API is in `api/media`; it uses the existing verified account cookies and publishable key, never a service-role key.
+
+Community posts can include one picture. Account pages let users submit a profile picture. The browser accepts JPEG, PNG, and WebP up to 10 MB and re-encodes them to JPEG with a maximum side of 1280 pixels (512 for avatars), removing the source metadata in the normal upload flow. The server bounds uploads to 512 KB, checks JPEG structure and dimensions, and rejects SVG and other types. For this initial community, compressed pictures are stored in a private database table with no direct public table access. Monitor database capacity as the community grows.
+
+**Every new post, comment, and picture starts pending.** Public visitors see approved content only; verified authors can see their own pending content, and the single admin can review it. Pictures remain private until approved. The admin queue supports pending, recently approved, and recently rejected items. Review attached pictures before approving their posts. Rejecting an approved item removes public access; picture responses use `no-store`. This is manual moderation, not an automated NSFW classifier or a guarantee that a human reviewer will catch every violation. The rules prohibit sexual/18+ content, nudity, graphic violence, harassment, and private information.
+
+No users can self-approve through a submitted role or status field: the database sets ownership and pending status, and the review function checks the verified admin identity. If enabling the optional `NEXUS_ADMIN_USER_ID` pin, also add that UUID requirement to the `nexus_feed_admin()` database function so direct database requests follow the same policy. Picture uploads are limited to five per user per ten minutes in the database. The local-only UI fixture in `research/media-ui-preview.cjs` must never be deployed.
 
 ## Content and privacy
 
