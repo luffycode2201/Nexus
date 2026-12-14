@@ -19,7 +19,7 @@
     q('#auth-forgot').addEventListener('submit',event=>{event.preventDefault();submit(event.currentTarget,'forgot',status)});
     choose('login');
     if(params.has('error'))message(status,'This email link is invalid or expired. Request a new link and open it in this browser.',true);
-    api('config').then(config=>{if(!config.configured){message(status,'Sign-in setup is not complete yet. Please try again later.',true);document.querySelectorAll('.auth-submit').forEach(button=>button.disabled=true)}}).catch(error=>message(status,error.message,true));
+    api('config').then(config=>{if(!config.configured||!config.available||!config.emailEnabled){message(status,!config.configured?'Sign-in setup is not complete yet. Please try again later.':!config.available?'Nexus cannot connect to sign-in. The site administrator needs to check the Supabase connection.':'Email sign-in is currently unavailable. Please contact the site administrator.',true);document.querySelectorAll('.auth-submit').forEach(button=>button.disabled=true)}}).catch(error=>message(status,error.message,true));
   }
   window.NexusAccount={ready:(async()=>{
     try{
