@@ -163,6 +163,7 @@ window.NEXUS_EVENTS = {
   document.addEventListener('click',event=>{if(event.target.closest('#motion-toggle'))queueMicrotask(syncMotion)});
   // Inline icons inherit the selected neon color without extra image requests.
   const icons={
+    '/feed.html':'<path d="M4 4h16v12H9l-5 4V4Z"/><path d="M8 8h8M8 12h5"/>',
     '/index.html':'<path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z"/>',
     '/library.html':'<rect x="3" y="4" width="7" height="16" rx="2"/><rect x="14" y="4" width="7" height="16" rx="2"/><path d="M6 8h1m10 0h1M6 16h1m10 0h1"/>',
     '/events.html':'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 11h18m-14 4h3m4 0h3"/>',
@@ -572,7 +573,7 @@ window.NEXUS_LOCALES={
   chooser.innerHTML='<button type="button" id="site-language" class="language-trigger" aria-haspopup="menu" aria-expanded="false" aria-controls="language-options"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><span class="language-label"></span><span class="language-chevron" aria-hidden="true">⌄</span></button><div class="language-popover" id="language-options" role="menu" aria-labelledby="language-menu-title" hidden><div id="language-menu-title" class="language-popup-title"></div><div class="language-option-grid" role="none">'+data.languages.map(([code,name],i)=>`<button type="button" role="menuitemradio" aria-checked="false" tabindex="-1" class="language-option" data-language="${code}"><span lang="${code}">${name}</span><small lang="en">${englishNames[i]}</small><span class="language-check" aria-hidden="true">✓</span></button>`).join('')+'</div></div>';
   header.insertBefore(chooser,header.querySelector('.color-menu'));
   const trigger=chooser.querySelector('.language-trigger'),menu=chooser.querySelector('.language-popover'),options=[...chooser.querySelectorAll('[data-language]')];
-  function positionMenu(){const rect=chooser.getBoundingClientRect(),width=Math.min(300,innerWidth-32);menu.style.width=width+'px';menu.style.left=(Math.max(16,Math.min(rect.right-width,innerWidth-width-16))-rect.left)+'px'}
+  function positionMenu(){const rect=chooser.getBoundingClientRect(),width=Math.min(360,innerWidth-32);menu.style.width=width+'px';menu.style.maxHeight=Math.max(160,innerHeight-rect.bottom-30)+'px';menu.style.left=(Math.max(16,Math.min(rect.right-width,innerWidth-width-16))-rect.left)+'px'}
   function closeMenu(focus=false){menu.hidden=true;trigger.setAttribute('aria-expanded','false');chooser.classList.remove('is-open');if(focus)trigger.focus({preventScroll:true})}
   function openMenu(){document.querySelectorAll('.color-menu[open]').forEach(control=>control.open=false);menu.hidden=false;positionMenu();trigger.setAttribute('aria-expanded','true');chooser.classList.add('is-open');options.find(option=>option.dataset.language===language)?.focus({preventScroll:true})}
   trigger.addEventListener('click',()=>menu.hidden?openMenu():closeMenu());
@@ -606,7 +607,7 @@ window.NEXUS_LOCALES={
 (() => {
   'use strict';
   const q=selector=>document.querySelector(selector),page=document.body.dataset.accountPage;
-  const nav=q('.header>.button');let navLabel=null;if(nav){nav.href='/auth.html';nav.classList.remove('button','small','outline');nav.classList.add('account-nav');nav.innerHTML='<svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></svg><span class="account-nav-label">Sign in</span>';navLabel=nav.querySelector('.account-nav-label');q('.header nav').append(nav)}
+  const nav=q('.header>.button');let navLabel=null;if(nav){nav.href='/auth.html';nav.classList.add('account-nav');nav.innerHTML='<svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></svg><span class="account-nav-label">Sign in</span>';navLabel=nav.querySelector('.account-nav-label');}
   async function api(action,body){let response;try{response=await fetch('/api/auth/'+action,{method:body===undefined?'GET':'POST',credentials:'same-origin',cache:'no-store',headers:body===undefined?{}:{'Content-Type':'application/json'},...(body===undefined?{}:{body:JSON.stringify(body)}),signal:AbortSignal.timeout(20000)})}catch{throw Error('Unable to reach sign-in. Check your connection and try again.')}
     const data=await response.json().catch(()=>({error:'The sign-in service did not respond. Please try again.'}));if(!response.ok){const error=Error(data.error||'Unable to complete this action.');error.status=response.status;throw error}return data;
   }
@@ -619,14 +620,14 @@ window.NEXUS_LOCALES={
     function choose(next){mode=next;for(const value of ['login','signup','forgot'])q('#auth-'+value).hidden=value!==mode;q('#auth-heading').textContent=labels[mode][0];q('#auth-description').textContent=params.has('admin')&&mode==='login'?'Use the verified account reserved for the Nexus administrator.':labels[mode][1];q('.auth-tabs').hidden=mode==='forgot';document.querySelectorAll('.auth-tabs [data-auth-mode]').forEach(button=>{const active=button.dataset.authMode===mode;button.setAttribute('aria-selected',String(active));button.tabIndex=active?0:-1});message(status,'')}
     document.querySelectorAll('[data-auth-mode]').forEach(button=>button.addEventListener('click',()=>choose(button.dataset.authMode)));
     q('.auth-tabs').addEventListener('keydown',event=>{if(['ArrowLeft','ArrowRight','Home','End'].includes(event.key)){event.preventDefault();choose(event.key==='Home'?'login':event.key==='End'?'signup':mode==='login'?'signup':'login');q('#auth-'+mode+'-tab').focus()}});
-    q('#auth-login').addEventListener('submit',event=>{event.preventDefault();submit(event.currentTarget,'login',status,result=>{headerUser(result.user);location.assign(params.has('admin')&&result.user.role==='admin'?'/admin.html':'/account.html')})});
+    q('#auth-login').addEventListener('submit',event=>{event.preventDefault();submit(event.currentTarget,'login',status,result=>{headerUser(result.user);location.assign(params.get('next')==='feed'?'/feed.html':params.has('admin')&&result.user.role==='admin'?'/admin.html':'/account.html')})});
     q('#auth-signup').addEventListener('submit',event=>{event.preventDefault();submit(event.currentTarget,'signup',status)});
     q('#auth-forgot').addEventListener('submit',event=>{event.preventDefault();submit(event.currentTarget,'forgot',status)});
     choose('login');
     if(params.has('error'))message(status,'This email link is invalid or expired. Request a new link and open it in this browser.',true);
     api('config').then(config=>{if(!config.configured){message(status,'Sign-in setup is not complete yet. Please try again later.',true);document.querySelectorAll('.auth-submit').forEach(button=>button.disabled=true)}}).catch(error=>message(status,error.message,true));
   }
-  (async()=>{
+  window.NexusAccount={ready:(async()=>{
     try{
       const {user}=await api('session');headerUser(user);
       if(page==='account'){
@@ -639,6 +640,40 @@ window.NEXUS_LOCALES={
       if(page==='admin'){
         const data=await api('admin');q('#admin-content').hidden=false;message(q('#admin-status'),'');q('#admin-name').textContent=data.user.name;q('#admin-email').textContent=data.user.email;
       }
+      return user;
     }catch(error){if(page==='account'){message(q('#account-status'),error.message,true);q('#account-login-link').hidden=false}if(page==='admin'){message(q('#admin-status'),error.message,true);q('#admin-login-link').hidden=false}}
-  })();
+    return null;
+  })()};
+})();
+
+;
+/* feed.js */
+(() => {
+ 'use strict';if(!document.body.hasAttribute('data-feed-page'))return;
+ const q=s=>document.querySelector(s),games={general:'All gaming',bgmi:'BGMI Mobile',codm:'COD Mobile',freefire:'Free Fire',valorant:'Valorant',codpc:'COD PC',pubgpc:'PUBG PC'};let user=null,next=null,loading=false,sequence=0;
+ const focus=new URLSearchParams(location.search).get('post');q('#feed-all').hidden=!focus;
+ function el(tag,cls,text){const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n}
+ function note(node,text,error=false){node.textContent=text;node.classList.toggle('is-error',error)}
+ function action(text,fn){const b=el('button','feed-action',text);b.type='button';b.addEventListener('click',fn);return b}
+ async function api(route,body){const r=await fetch('/api/feed/'+route,{method:body===undefined?'GET':'POST',credentials:'same-origin',cache:'no-store',headers:body===undefined?{}:{'Content-Type':'application/json'},...(body===undefined?{}:{body:JSON.stringify(body)}),signal:AbortSignal.timeout(20000)}).catch(()=>{throw Error('Unable to reach the community. Check your connection and try again.')});const data=await r.json().catch(()=>{throw Error('The community is temporarily unavailable. Please try again shortly.')});if(!r.ok)throw Error(data.error||'Please try again.');return data}
+ function signin(node){const a=el('a','', 'Sign in to join the conversation ↗');a.href='/auth.html?next=feed';node.append(a)}
+ function time(value){const t=el('time','feed-time',new Date(value).toLocaleString(undefined,{dateStyle:'medium',timeStyle:'short'}));t.dateTime=value;return t}
+ async function busy(button,status,fn){button.disabled=true;note(status,'');try{await fn()}catch(e){note(status,e.message,true)}finally{button.disabled=false}}
+ function card(post){
+  const article=el('article','feed-post');article.dataset.post=post.id;const head=el('div','feed-post-head'),info=el('div');head.append(el('span','feed-avatar',(post.author_name||'P').slice(0,1).toUpperCase()));info.append(el('strong','feed-author',post.author_name),time(post.created_at));head.append(info);const badges=el('div','feed-badges');badges.append(el('span','feed-badge',post.kind==='improvement'?'IMPROVEMENT':'SUGGESTION'),el('span','feed-badge',games[post.game]||post.game));const actions=el('div','feed-actions'),status=el('p','feed-feedback');status.setAttribute('role','status');const comments=el('section','feed-comments');comments.hidden=true;comments.setAttribute('aria-label','Comments');
+  const like=action('♡ Like · '+post.like_count,()=>{if(!user){note(status,'Sign in to like this post.');signin(status);return}busy(like,status,async()=>{const data=await api('like',{postId:post.id,liked:!post.liked});if(!data.post)throw Error('That post is no longer available.');post=data.post;update()})});
+  const discuss=action('Comments · '+post.comment_count,()=>{comments.hidden=!comments.hidden;discuss.setAttribute('aria-expanded',String(!comments.hidden));if(!comments.hidden&&!comments.dataset.loaded)loadComments()});discuss.setAttribute('aria-expanded','false');
+  function update(){like.textContent=(post.liked?'♥ Liked':'♡ Like')+' · '+post.like_count;like.setAttribute('aria-pressed',String(post.liked));discuss.textContent='Comments · '+post.comment_count}update();
+  const share=action('↗ Share',()=>busy(share,status,async()=>{const url=new URL('/feed.html',location.origin);url.searchParams.set('post',post.id);if(navigator.share){try{await navigator.share({title:'Nexus community',url:url.href})}catch(e){if(e.name!=='AbortError')throw e}}else if(navigator.clipboard){await navigator.clipboard.writeText(url.href);note(status,'Post link copied.')}else{note(status,url.href)}}));actions.append(like,discuss,share);
+  if(post.can_delete&&user){const del=action('Delete',()=>{if(confirm('Delete this post and its comments?'))busy(del,status,async()=>{await api('delete-post',{postId:post.id});article.remove();if(!q('#feed-posts').children.length)note(q('#feed-status'),'No posts yet. Share the first improvement or suggestion.')})});del.classList.add('feed-delete');actions.append(del)}
+  const list=el('div'),commentStatus=el('p','feed-feedback');commentStatus.setAttribute('role','status');let after=null;
+  const more=action('More comments',()=>loadComments(true));more.hidden=true;comments.append(list,more,commentStatus);
+  async function loadComments(append=false){more.disabled=true;note(commentStatus,'Loading comments…');try{const params=new URLSearchParams({post:post.id});if(append&&after)params.set('cursor',after);const data=await api('comments?'+params);if(!append)list.replaceChildren();for(const c of data.items){const item=el('div','feed-comment'),meta=el('div');meta.append(el('strong','feed-author',c.author_name),time(c.created_at));item.append(meta,el('p','feed-body',c.content));if(c.can_delete&&user){const del=action('Delete comment',()=>{if(confirm('Delete this comment?'))busy(del,commentStatus,async()=>{const result=await api('delete-comment',{commentId:c.id});item.remove();if(result.post){post=result.post;update()}})});del.classList.add('feed-delete');item.append(del)}list.append(item)}after=data.nextCursor;more.hidden=!after;comments.dataset.loaded='true';note(commentStatus,list.children.length?'':'No comments yet. Start the conversation.')}catch(e){note(commentStatus,e.message,true);more.hidden=false;more.textContent='Retry comments'}finally{more.disabled=false}}
+  if(user){const form=el('form','feed-comment-form'),label=el('label','', 'Add a comment'),input=el('textarea');input.rows=2;input.required=true;input.maxLength=800;input.placeholder='Share a helpful reply…';label.append(input);const send=el('button','feed-action','Post comment');send.type='submit';form.append(label,send);form.addEventListener('submit',event=>{event.preventDefault();busy(send,commentStatus,async()=>{const result=await api('comments',{postId:post.id,content:input.value});input.value='';if(result.post){post=result.post;update()}await loadComments()})});comments.append(form)}else signin(comments);
+  article.append(head,badges,el('p','feed-body',post.content),actions,status,comments);return article;
+ }
+ async function load(append=false){if(append&&loading)return;const request=++sequence;loading=true;q('#feed-more').disabled=true;note(q('#feed-status'),'Loading the community…');try{const params=new URLSearchParams({game:q('#feed-game').value,kind:q('#feed-kind').value});if(focus)params.set('post',focus);if(append&&next)params.set('cursor',next);const data=await api('posts?'+params);if(request!==sequence)return;if(!append)q('#feed-posts').replaceChildren();data.items.forEach(p=>q('#feed-posts').append(card(p)));next=data.nextCursor;q('#feed-more').hidden=!next;note(q('#feed-status'),q('#feed-posts').children.length?'':focus?'This post is no longer available.':'No posts yet. Share the first improvement or suggestion.')}catch(e){if(request===sequence)note(q('#feed-status'),e.message,true)}finally{if(request===sequence){loading=false;q('#feed-more').disabled=false}}}
+ q('#feed-refresh').addEventListener('click',()=>load());q('#feed-game').addEventListener('change',()=>load());q('#feed-kind').addEventListener('change',()=>load());q('#feed-more').addEventListener('click',()=>load(true));
+ const composer=q('#feed-composer'),input=q('#feed-content');input.addEventListener('input',()=>q('#feed-count').textContent=input.value.length+' / 2000');composer.addEventListener('submit',event=>{event.preventDefault();busy(composer.querySelector('button'),q('#feed-compose-status'),async()=>{await api('posts',Object.fromEntries(new FormData(composer)));input.value='';q('#feed-count').textContent='0 / 2000';note(q('#feed-compose-status'),'Published. Thanks for sharing!');if(focus){location.assign('/feed.html');return}q('#feed-game').value='all';q('#feed-kind').value='all';await load()})});
+ (async()=>{user=await window.NexusAccount.ready;const access=q('#feed-access');if(user){access.hidden=true;composer.hidden=false;q('#feed-greeting').textContent='What did you learn, '+user.name+'?'}else{access.replaceChildren(el('h2','', 'Your experience could help someone.'),el('p','feed-feedback','Create a verified account to post, like, and comment. Everyone can read the feed.'));signin(access)}await load()})();
 })();

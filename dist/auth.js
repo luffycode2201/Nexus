@@ -1,7 +1,7 @@
 (() => {
   'use strict';
   const q=selector=>document.querySelector(selector),page=document.body.dataset.accountPage;
-  const nav=q('.header>.button');let navLabel=null;if(nav){nav.href='/auth.html';nav.classList.remove('button','small','outline');nav.classList.add('account-nav');nav.innerHTML='<svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></svg><span class="account-nav-label">Sign in</span>';navLabel=nav.querySelector('.account-nav-label');q('.header nav').append(nav)}
+  const nav=q('.header>.button');let navLabel=null;if(nav){nav.href='/auth.html';nav.classList.add('account-nav');nav.innerHTML='<svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></svg><span class="account-nav-label">Sign in</span>';navLabel=nav.querySelector('.account-nav-label');}
   async function api(action,body){let response;try{response=await fetch('/api/auth/'+action,{method:body===undefined?'GET':'POST',credentials:'same-origin',cache:'no-store',headers:body===undefined?{}:{'Content-Type':'application/json'},...(body===undefined?{}:{body:JSON.stringify(body)}),signal:AbortSignal.timeout(20000)})}catch{throw Error('Unable to reach sign-in. Check your connection and try again.')}
     const data=await response.json().catch(()=>({error:'The sign-in service did not respond. Please try again.'}));if(!response.ok){const error=Error(data.error||'Unable to complete this action.');error.status=response.status;throw error}return data;
   }
@@ -14,14 +14,14 @@
     function choose(next){mode=next;for(const value of ['login','signup','forgot'])q('#auth-'+value).hidden=value!==mode;q('#auth-heading').textContent=labels[mode][0];q('#auth-description').textContent=params.has('admin')&&mode==='login'?'Use the verified account reserved for the Nexus administrator.':labels[mode][1];q('.auth-tabs').hidden=mode==='forgot';document.querySelectorAll('.auth-tabs [data-auth-mode]').forEach(button=>{const active=button.dataset.authMode===mode;button.setAttribute('aria-selected',String(active));button.tabIndex=active?0:-1});message(status,'')}
     document.querySelectorAll('[data-auth-mode]').forEach(button=>button.addEventListener('click',()=>choose(button.dataset.authMode)));
     q('.auth-tabs').addEventListener('keydown',event=>{if(['ArrowLeft','ArrowRight','Home','End'].includes(event.key)){event.preventDefault();choose(event.key==='Home'?'login':event.key==='End'?'signup':mode==='login'?'signup':'login');q('#auth-'+mode+'-tab').focus()}});
-    q('#auth-login').addEventListener('submit',event=>{event.preventDefault();submit(event.currentTarget,'login',status,result=>{headerUser(result.user);location.assign(params.has('admin')&&result.user.role==='admin'?'/admin.html':'/account.html')})});
+    q('#auth-login').addEventListener('submit',event=>{event.preventDefault();submit(event.currentTarget,'login',status,result=>{headerUser(result.user);location.assign(params.get('next')==='feed'?'/feed.html':params.has('admin')&&result.user.role==='admin'?'/admin.html':'/account.html')})});
     q('#auth-signup').addEventListener('submit',event=>{event.preventDefault();submit(event.currentTarget,'signup',status)});
     q('#auth-forgot').addEventListener('submit',event=>{event.preventDefault();submit(event.currentTarget,'forgot',status)});
     choose('login');
     if(params.has('error'))message(status,'This email link is invalid or expired. Request a new link and open it in this browser.',true);
     api('config').then(config=>{if(!config.configured){message(status,'Sign-in setup is not complete yet. Please try again later.',true);document.querySelectorAll('.auth-submit').forEach(button=>button.disabled=true)}}).catch(error=>message(status,error.message,true));
   }
-  (async()=>{
+  window.NexusAccount={ready:(async()=>{
     try{
       const {user}=await api('session');headerUser(user);
       if(page==='account'){
@@ -34,6 +34,8 @@
       if(page==='admin'){
         const data=await api('admin');q('#admin-content').hidden=false;message(q('#admin-status'),'');q('#admin-name').textContent=data.user.name;q('#admin-email').textContent=data.user.email;
       }
+      return user;
     }catch(error){if(page==='account'){message(q('#account-status'),error.message,true);q('#account-login-link').hidden=false}if(page==='admin'){message(q('#admin-status'),error.message,true);q('#admin-login-link').hidden=false}}
-  })();
+    return null;
+  })()};
 })();

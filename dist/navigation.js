@@ -6,6 +6,7 @@
   document.addEventListener('click',event=>{if(event.target.closest('#motion-toggle'))queueMicrotask(syncMotion)});
   // Inline icons inherit the selected neon color without extra image requests.
   const icons={
+    '/feed.html':'<path d="M4 4h16v12H9l-5 4V4Z"/><path d="M8 8h8M8 12h5"/>',
     '/index.html':'<path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z"/>',
     '/library.html':'<rect x="3" y="4" width="7" height="16" rx="2"/><rect x="14" y="4" width="7" height="16" rx="2"/><path d="M6 8h1m10 0h1M6 16h1m10 0h1"/>',
     '/events.html':'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 11h18m-14 4h3m4 0h3"/>',
