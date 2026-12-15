@@ -5,14 +5,14 @@
   const autoButton=document.querySelector('#controller-auto'),spinButton=document.querySelector('#controller-spin'),resetButton=document.querySelector('#controller-reset');
   const experience=document.querySelector('#experience');
   let enabled=!matchMedia('(prefers-reduced-motion: reduce)').matches;try{const saved=localStorage.getItem('nexus-motion');if(saved!==null)enabled=saved==='on'}catch{}
-  let pitch=12,yaw=-16,roll=-6,automatic=enabled,visible=false,frame=0,lastTime=0,drag=null,spin=null,lights=true;
+  let pitch=12,yaw=-16,roll=-6,automatic=enabled&&!matchMedia('(pointer:coarse)').matches,visible=false,frame=0,lastTime=0,lastDraw=0,drag=null,spin=null,lights=true;
   const reduced=()=>!enabled||matchMedia('(prefers-reduced-motion: reduce)').matches;
   const normal=value=>((Math.round(value)%360)+360)%360;
   function say(message){feedback.textContent=message}
-  function draw(){model.style.transform=`rotateX(${pitch}deg) rotateY(${yaw}deg) rotateZ(${roll}deg)`;model.dataset.yaw=String(Math.round(yaw));model.dataset.pitch=String(Math.round(pitch));const degrees=normal(yaw);if(readout.textContent!==degrees+'°')readout.textContent=degrees+'°';scene.dataset.view=degrees>90&&degrees<270?'back':'front'}
+  function draw(){model.style.transform=`rotateX(${pitch}deg) rotateY(${yaw}deg) rotateZ(${roll}deg)`;model.dataset.yaw=String(Math.round(yaw));model.dataset.pitch=String(Math.round(pitch));const degrees=normal(yaw);if(readout.textContent!==degrees+'°')readout.textContent=degrees+'°';const view=degrees>90&&degrees<270?'back':'front';if(scene.dataset.view!==view)scene.dataset.view=view}
   function updateControls(){autoButton.setAttribute('aria-pressed',String(automatic));autoButton.textContent=automatic?'Pause rotation':'Auto rotate';model.querySelectorAll('[data-control="auto"]').forEach(button=>button.setAttribute('aria-pressed',String(automatic)));experience.setAttribute('aria-pressed',String(automatic));experience.innerHTML=`<span class="play-icon">${automatic?'Ⅱ':'▶'}</span> ${automatic?'Pause 360° rotation':'Explore 360°'}`}
   function schedule(){if(frame||!visible||document.hidden||drag||reduced()||(!automatic&&!spin))return;frame=requestAnimationFrame(tick)}
-  function tick(now){frame=0;const elapsed=lastTime?Math.min(now-lastTime,40):0;lastTime=now;
+  function tick(now){frame=0;if(now-lastDraw<32){schedule();return}lastDraw=now;const elapsed=lastTime?Math.min(now-lastTime,40):0;lastTime=now;
     if(spin){const progress=Math.min(1,(now-spin.time)/1500),eased=1-Math.pow(1-progress,3);yaw=spin.start+360*eased;if(progress===1){spin=null;say('360° spin complete. Drag to explore another angle.')}}else if(automatic)yaw+=elapsed*.024;
     draw();schedule();
   }

@@ -35,7 +35,7 @@
   window.addEventListener('pageshow',()=>{document.documentElement.classList.remove('game-departure');document.querySelectorAll('.game-opening').forEach(card=>card.classList.remove('game-opening'))});
   const warmed=new Set();
   function warm(link){
-    if(!link||link.target==='_blank'||link.hasAttribute('download')||navigator.connection?.saveData)return;
+    if(!link||link.target==='_blank'||link.hasAttribute('download')||navigator.connection?.saveData||/^(slow-2g|2g|3g)$/.test(navigator.connection?.effectiveType||''))return;
     const url=new URL(link.href,location.href);
     if(url.origin!==location.origin||url.pathname===location.pathname||!url.pathname.endsWith('.html')||warmed.has(url.pathname))return;
     warmed.add(url.pathname);const hint=document.createElement('link');hint.rel='prefetch';hint.as='document';hint.href=url.pathname;document.head.append(hint);

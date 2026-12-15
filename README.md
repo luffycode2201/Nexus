@@ -55,4 +55,4 @@ The database sets ownership and publication status for every upload or post; sub
 - Event announcements are a dated snapshot, not a live news feed. Dates and official sources are in `dist/events-data.js`.
 - Game names, logos and artwork belong to their publishers. Nexus is an independent learning hub.
 
-Edit the individual JavaScript and CSS files in `dist`, then run the build script to regenerate the shared bundle and asset hashes.
+Edit the individual JavaScript and CSS files in `dist`, then run the build script to regenerate the page bundles and asset hashes. Core controls load on all pages; game learning tools load only on guide/library pages; community/profile tools load on their pages. Translation dictionaries load when a non-English language is selected. Versioned scripts and styles use immutable browser caching.

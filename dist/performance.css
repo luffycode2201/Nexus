@@ -101,3 +101,17 @@ html.game-arrival::view-transition-new(root){animation:nexus-game-enter .6s cubi
 @supports not (view-transition-name:root){html.game-arrival .standalone-guide .guide-banner{animation:nexus-game-enter .6s cubic-bezier(.22,1,.36,1) both}}
 html.motion-disabled.game-departure::view-transition-old(root),html.motion-disabled.game-arrival::view-transition-new(root),html.motion-disabled.game-arrival .guide-banner{animation:none}
 @media(prefers-reduced-motion:reduce){html.game-departure::view-transition-old(root),html.game-arrival::view-transition-new(root),html.game-arrival .guide-banner{animation:none}}
+/* Keep navigation depth on composited transforms, without repainting screen filters. */
+::view-transition-group(root),::view-transition-group(nexus-header){animation-duration:.24s}
+::view-transition-old(root){animation:nexus-fast-out .2s ease-out both;filter:none;box-shadow:none}
+::view-transition-new(root){animation:nexus-fast-in .26s cubic-bezier(.22,1,.36,1) both;filter:none;box-shadow:none}
+html.game-departure::view-transition-old(root){animation:nexus-fast-out .2s ease-out both}
+html.game-arrival::view-transition-new(root){animation:nexus-fast-in .26s cubic-bezier(.22,1,.36,1) both}
+@keyframes nexus-fast-in{from{opacity:0;transform:perspective(1400px) translateZ(20px) translateY(6px)}to{opacity:1;transform:none}}
+@keyframes nexus-fast-out{to{opacity:0;transform:scale(.99)}}
+.academy-library,.rank-section,.playground,.about{content-visibility:auto;contain-intrinsic-size:auto 600px}
+#controller{will-change:transform}.controller-depth{filter:none!important}
+@media(pointer:coarse){.controller-depth:nth-of-type(even){display:none}.scene-glow{filter:none;opacity:.2}.game-logo img{animation:none!important}.game-card:hover .game-logo{transform:none}}
+@media(prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root),html.game-departure::view-transition-old(root),html.game-arrival::view-transition-new(root){animation:none}}
+.auth-new-player{font-size:13px;color:var(--muted);margin:16px 0}.auth-new-player .auth-text-action{display:inline;padding:0;margin-left:4px;color:var(--accent);font-size:13px}
+@supports not (view-transition-name:root){.hero-copy,.page-heading,.standalone-guide .guide-banner,html.game-arrival .standalone-guide .guide-banner{animation:nexus-fast-in .26s ease-out both;filter:none;box-shadow:none}}
