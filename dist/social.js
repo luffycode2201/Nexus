@@ -1,0 +1,31 @@
+(() => {
+ 'use strict';
+ const q=s=>document.querySelector(s),mode=document.body.dataset.accountPage;if(!['account','friends'].includes(mode))return;
+ const el=(tag,cls,text)=>{const node=document.createElement(tag);if(cls)node.className=cls;if(text!==undefined)node.textContent=text;return node};
+ async function api(route,body){const r=await fetch('/api/social/'+route,{method:body===undefined?'GET':'POST',credentials:'same-origin',cache:'no-store',headers:body===undefined?{}:{'Content-Type':'application/json'},...(body===undefined?{}:{body:JSON.stringify(body)}),signal:AbortSignal.timeout(20000)}).catch(()=>{throw Error('Unable to reach friends. Check your connection and try again.')});const data=await r.json().catch(()=>({error:'Friends are temporarily unavailable.'}));if(!r.ok)throw Error(data.error||'Unable to complete this action.');return data}
+ const message=(node,text,error=false)=>{node.textContent=text;node.hidden=!text;node.classList.toggle('is-error',error)};
+ window.NexusAccount.ready.then(async user=>{
+  if(mode==='account'){
+   if(!user)return;const form=q('#username-form'),status=q('#username-status'),input=form.elements.username;
+   form.addEventListener('submit',async event=>{event.preventDefault();const button=form.querySelector('button');button.disabled=true;message(status,'Saving username…');try{const result=await api('profile',{username:input.value});input.value=result.profile.username;message(status,'Your username is @'+result.profile.username+'. Other players can find you by this name.')}catch(e){message(status,e.message,true)}finally{button.disabled=false}});
+   try{const data=await api('profile');input.value=data.profile.username||'';message(status,data.profile.username?'Your username is @'+data.profile.username+'.':'Choose a username so other players can find you.')}catch(e){message(status,e.message,true)}return;
+  }
+  const status=q('#friends-status');if(!user){message(status,'Sign in to find players and manage your friend requests.');q('#friends-signin').hidden=false;return}
+  q('#friends-content').hidden=false;const pages={};let handle=null,searchTerm='',searchVersion=0,busy=false;
+  function person(item,kind){const row=el('li','friend-row'),identity=el('div','friend-identity'),name=el('strong','', '@'+item.username);
+   if(item.avatar_id)identity.append(window.NexusPictures.photo(item.avatar_id,'Profile picture for '+item.username,'profile-photo'));else identity.append(el('span','feed-avatar',item.username.slice(0,1).toUpperCase()));identity.append(name);row.append(identity);
+   const actions=el('div','friend-actions');let choices=[];
+   if(kind==='search'){choices=item.relationship==='incoming'?[['accept','Accept'],['decline','Decline']]:item.relationship==='outgoing'?[['cancel','Cancel request']]:item.relationship==='friend'?[['remove','Remove friend']]:[['request','Add friend']];}
+   else choices=kind==='incoming'?[['accept','Accept'],['decline','Decline']]:kind==='outgoing'?[['cancel','Cancel request']]:[['remove','Remove friend']];
+   for(const [action,label]of choices){const button=el('button','feed-action',label);button.type='button';button.disabled=!handle;button.addEventListener('click',()=>act(action,item));actions.append(button)}row.append(actions);return row;
+  }
+  function render(kind,append=false){const data=pages[kind],list=q('#'+kind+'-list');if(!append)list.replaceChildren();for(const item of data.items)list.append(person(item,kind));const empty=q('#'+kind+'-empty');message(empty,list.children.length?'':kind==='friends'?'No friends yet. Find a player above to send your first request.':kind==='incoming'?'No incoming requests.':'No sent requests.');q('#'+kind+'-more').hidden=!data.nextCursor;}
+  async function load(){const data=await api('dashboard');handle=data.profile.username;q('#friends-setup').hidden=!!handle;q('#friends-username').textContent=handle?'Your username: @'+handle:'You haven’t chosen a username yet.';for(const kind of ['incoming','outgoing','friends']){pages[kind]=data[kind];render(kind)}}
+  async function search(){const version=++searchVersion;message(q('#player-search-status'),'Searching players…');try{const data=await api('search?q='+encodeURIComponent(searchTerm));if(version!==searchVersion)return;q('#player-search-results').replaceChildren(...data.items.map(item=>person(item,'search')));message(q('#player-search-status'),data.items.length?'Showing up to 12 matching players.':'No players found. Check the username and try again.')}catch(e){if(version===searchVersion)message(q('#player-search-status'),e.message,true)}}
+  async function act(action,item){if(busy)return;if(action==='remove'&&!window.confirm('Remove @'+item.username+' from your friends?'))return;busy=true;document.querySelectorAll('.friend-actions button').forEach(b=>b.disabled=true);message(status,'Updating your connections…');try{const data=await api(action,action==='request'?{username:item.username}:{requestId:item.request_id||item.id});await load();if(searchTerm)await search();message(status,data.message)}catch(e){message(status,e.message,true)}finally{busy=false;document.querySelectorAll('.friend-actions button').forEach(b=>b.disabled=!handle)}}
+  q('#player-search-form').addEventListener('submit',async event=>{event.preventDefault();searchTerm=q('#player-search').value.trim().replace(/^@/,'').toLowerCase();const button=event.currentTarget.querySelector('button');button.disabled=true;try{await search()}finally{button.disabled=false}});
+  q('#friends-refresh').addEventListener('click',async event=>{event.currentTarget.disabled=true;message(status,'Refreshing connections…');try{await load();message(status,'Connections updated.')}catch(e){message(status,e.message,true)}finally{event.currentTarget.disabled=false}});
+  for(const kind of ['incoming','outgoing','friends'])q('#'+kind+'-more').addEventListener('click',async event=>{const button=event.currentTarget;button.disabled=true;try{const data=await api('connections?kind='+kind+'&cursor='+encodeURIComponent(pages[kind].nextCursor));pages[kind]=data[kind];render(kind,true)}catch(e){message(status,e.message,true)}finally{button.disabled=false}});
+  try{await load();message(status,'')}catch(e){message(status,e.message,true)}
+ });
+})();

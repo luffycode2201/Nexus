@@ -5,7 +5,8 @@ const vm=require('node:vm');
 const root=path.resolve(__dirname,'../dist');
 require('./auth-pages.cjs')(root);
 require('./feed-page.cjs')(root);
-const shared=['theme.js','games.js','events-data.js','event-clock.js','navigation.js','training-model.js','training-ui.js','game-effects.js','events-ui.js','academy.js','scroll-motion.js','locales.js','i18n.js','auth.js','pictures.js','feed.js'];
+require('./friends-page.cjs')(root);
+const shared=['theme.js','games.js','events-data.js','event-clock.js','navigation.js','training-model.js','training-ui.js','game-effects.js','events-ui.js','academy.js','scroll-motion.js','locales.js','i18n.js','auth.js','pictures.js','feed.js','social.js'];
 fs.writeFileSync(path.join(root,'academy-bundle.js'),shared.map(file=>`/* ${file} */\n${fs.readFileSync(path.join(root,file),'utf8')}`).join('\n;\n'));
 const hash=name=>crypto.createHash('sha256').update(fs.readFileSync(path.join(root,name))).digest('hex').slice(0,12);
 const localeContext={window:{}};
@@ -14,7 +15,7 @@ fs.writeFileSync(path.join(root,'locale-base.js'),'window.NEXUS_LOCALES='+JSON.s
 const bundles={
  'core-bundle.js':['theme.js','navigation.js','scroll-motion.js','locale-base.js','i18n.js','auth.js'],
  'learning-bundle.js':['games.js','events-data.js','event-clock.js','training-model.js','training-ui.js','game-effects.js','events-ui.js','academy.js'],
- 'community-bundle.js':['pictures.js','feed.js']
+ 'community-bundle.js':['pictures.js','feed.js','social.js']
 };
 for(const [name,files]of Object.entries(bundles))fs.writeFileSync(path.join(root,name),files.map(file=>`/* ${file} */\n${fs.readFileSync(path.join(root,file),'utf8')}`).join('\n;\n'));
 const pages=fs.readdirSync(root).filter(n=>n.endsWith('.html')).map(n=>path.join(root,n)).concat(fs.readdirSync(path.join(root,'games')).map(n=>path.join(root,'games',n)));
@@ -29,8 +30,8 @@ for(const file of pages){
   }
   // Load only the features used on this page. All remain native deferred scripts.
   html=html.replace(/<script src="\/?(?:academy|core|learning|community)-bundle\.js(?:\?[^\"]*)?" defer><\/script>/g,'');
-  const accountPage=['auth.html','reset-password.html','account.html','admin.html','feed.html'].includes(path.basename(file));
-  const pageBundles=[...(!accountPage?['learning-bundle.js']:[]),'core-bundle.js',...(['account.html','admin.html','feed.html'].includes(path.basename(file))?['community-bundle.js']:[])];
+  const accountPage=['auth.html','reset-password.html','account.html','admin.html','feed.html','friends.html'].includes(path.basename(file));
+  const pageBundles=[...(!accountPage?['learning-bundle.js']:[]),'core-bundle.js',...(['account.html','admin.html','feed.html','friends.html'].includes(path.basename(file))?['community-bundle.js']:[])];
   const tags=pageBundles.map(name=>`<script src="/${name}?v=${hash(name)}" defer></script>`).join('');
   html=html.replace(/(<script src="\/?(?:controller|site-common|app)\.js(?:\?[^\"]*)?" defer><\/script>)/,tags+'$1');
   if(!html.includes('/fonts.css'))html=html.replace(/<link rel="stylesheet" href="\/?style\.css(?:\?[^\"]*)?">/,'<link rel="stylesheet" href="/fonts.css"><link rel="stylesheet" href="/style.css">');
@@ -39,6 +40,7 @@ for(const file of pages){
   if(!html.includes('/languages.css'))html=html.replace('</head>','<link rel="stylesheet" href="/languages.css"></head>');
   if(!html.includes('/auth.css'))html=html.replace('</head>','<link rel="stylesheet" href="/auth.css"></head>');
   if(!html.includes('/feed.css'))html=html.replace('</head>','<link rel="stylesheet" href="/feed.css"></head>');
+  if(['account.html','friends.html'].includes(path.basename(file))&&!html.includes('/social.css'))html=html.replace('</head>','<link rel="stylesheet" href="/social.css"></head>');
   if(!html.includes('/header.css'))html=html.replace('</head>','<link rel="stylesheet" href="/header.css"></head>');
   if(!html.match(/<nav\b[\s\S]*?href="\/feed.html"[\s\S]*?<\/nav>/))html=html.replace('</nav>','<a href="/feed.html">Community</a></nav>');
   if(path.basename(file)==='index.html'){
@@ -46,7 +48,7 @@ for(const file of pages){
     if(!html.includes('/controller.js'))html=html.replace(/(<script src="\/app\.js(?:\?[^\"]*)?" defer><\/script>)/,'<script src="/controller.js" defer></script>$1');
   }
   if(!html.includes('rel="preload" href="/assets/fonts/dm-sans'))html=html.replace('</head>','<link rel="preload" href="/assets/fonts/dm-sans-400-700.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/barlow-condensed-800.woff2" as="font" type="font/woff2" crossorigin></head>');
-  html=html.replace(/(href|src)="\/?(fonts\.css|style\.css|academy\.css|expansion\.css|performance\.css|neon-training\.css|languages\.css|auth\.css|feed\.css|header\.css|controller\.css|controller\.js|academy-bundle\.js|app\.js|site-common\.js)(?:\?[^\"]*)?"/g,(_,attr,name)=>`${attr}="/${name}?v=${hash(name)}"`);
+  html=html.replace(/(href|src)="\/?(fonts\.css|style\.css|academy\.css|expansion\.css|performance\.css|neon-training\.css|languages\.css|auth\.css|feed\.css|social\.css|header\.css|controller\.css|controller\.js|academy-bundle\.js|app\.js|site-common\.js)(?:\?[^\"]*)?"/g,(_,attr,name)=>`${attr}="/${name}?v=${hash(name)}"`);
   fs.writeFileSync(file,html);
 }
 console.log(`Built one shared bundle and versioned local assets for ${pages.length} pages.`);
