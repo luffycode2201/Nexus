@@ -29,7 +29,7 @@ for(const file of pages){
   }
   // Load only the features used on this page. All remain native deferred scripts.
   html=html.replace(/<script src="\/?(?:academy|core|learning|community)-bundle\.js(?:\?[^\"]*)?" defer><\/script>/g,'');
-  const accountPage=['auth.html','account.html','admin.html','feed.html'].includes(path.basename(file));
+  const accountPage=['auth.html','reset-password.html','account.html','admin.html','feed.html'].includes(path.basename(file));
   const pageBundles=[...(!accountPage?['learning-bundle.js']:[]),'core-bundle.js',...(['account.html','admin.html','feed.html'].includes(path.basename(file))?['community-bundle.js']:[])];
   const tags=pageBundles.map(name=>`<script src="/${name}?v=${hash(name)}" defer></script>`).join('');
   html=html.replace(/(<script src="\/?(?:controller|site-common|app)\.js(?:\?[^\"]*)?" defer><\/script>)/,tags+'$1');

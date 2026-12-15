@@ -20,4 +20,6 @@ Supabase's default sender only delivers to project team addresses and has restri
 
 Optional verification sends to the signed-in account's email, never a client-supplied recipient. Its PKCE callback requires the same account and browser. Missing email delivery or database setup produces an error without blocking normal account use. Password-reset links are also browser-bound, and fresh email proof is checked on the server before a reset.
 
+Password-reset callbacks carry an explicit recovery intent and use a separate HttpOnly recovery cookie so optional verification cannot overwrite them. Successful recovery opens `/reset-password.html`, which contains only the new-password form and checks fresh email proof on the server. Expired, used, or wrong-browser links return to the reset-request form. Request the link on the website and open the newest email in that same browser; links sent by command-line delivery diagnostics cannot carry the user's browser verifier.
+
 With auto-confirm enabled, Supabase populates `email_confirmed_at` without proof of mailbox ownership. The account page therefore uses a separate server-controlled app-metadata marker bound to the current email. Client-editable profile metadata cannot grant verification or admin access. The server pins admin access by both exact email and the existing UUID.

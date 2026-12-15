@@ -14,7 +14,7 @@ test('upcoming filter includes undated announcements and excludes closed windows
 test('multipage navigation references existing pages and section anchors',()=>{
   const path=require('node:path');
   const files=fs.readdirSync('dist').filter(f=>f.endsWith('.html')).map(f=>'dist/'+f).concat(fs.readdirSync('dist/games').map(f=>'dist/games/'+f));
-  assert.equal(files.length,14);
-  for(const page of ['auth','account','admin','feed'])assert.ok(files.includes('dist/'+page+'.html'));
+  assert.equal(files.length,15);
+  for(const page of ['auth','reset-password','account','admin','feed'])assert.ok(files.includes('dist/'+page+'.html'));
   for(const file of files){const html=fs.readFileSync(file,'utf8');const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);assert.equal(new Set(ids).size,ids.length,file+' has duplicate IDs');for(const [,href]of html.matchAll(/href="([^"]+)"/g)){if(href.startsWith('#')&&href.length>1)assert.ok(ids.includes(href.slice(1)),file+' missing '+href);if(href.startsWith('/')&&!href.startsWith('//'))assert.ok(fs.existsSync(path.join('dist',href.split(/[?#]/)[0])),file+' broken link '+href)}}
 });

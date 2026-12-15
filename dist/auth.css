@@ -30,6 +30,7 @@
 .account-details dt{font-size:13px;color:var(--muted);margin-bottom:6px}
 .account-details dd{font-size:16px;line-height:1.7;margin:0;overflow-wrap:anywhere}
 .account-password{margin-top:32px;max-width:650px}
+.reset-card{max-width:650px;margin:0 auto}
 .auth-card [hidden],.account-area [hidden],.auth-layout [hidden]{display:none!important}
 .auth-card button:disabled{opacity:.55;cursor:wait}
 .auth-card:focus-within{border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
