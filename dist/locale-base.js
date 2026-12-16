@@ -1,1 +1,1 @@
-window.NEXUS_LOCALES={"languages":[["en","English"],["hi","हिन्दी"],["ta","தமிழ்"],["te","తెలుగు"],["kn","ಕನ್ನಡ"],["ml","മലയാളം"]],"rows":[],"quickStart":{},"fullUrl":"/locales.js?v=74031e18c223"};
+window.NEXUS_LOCALES={"languages":[["en","English"],["hi","हिन्दी"],["ta","தமிழ்"],["te","తెలుగు"],["kn","ಕನ್ನಡ"],["ml","മലയാളം"]],"rows":[],"quickStart":{},"fullUrl":"/locales.js?v=d2e3b710e866"};

@@ -11,7 +11,7 @@ const {createSocialHandler}=require('./lib/social.cjs');
 const {createChatHandler}=require('./lib/chat.cjs');
 try{process.loadEnvFile(path.join(__dirname,'.env.local'))}catch(error){if(error.code!=='ENOENT')throw error}
 const root=path.join(__dirname,'dist');
-const types={html:'text/html; charset=utf-8',css:'text/css; charset=utf-8',js:'text/javascript; charset=utf-8',svg:'image/svg+xml',webp:'image/webp',png:'image/png',jpg:'image/jpeg',jpeg:'image/jpeg',woff2:'font/woff2'};
+const types={json:'application/json; charset=utf-8',html:'text/html; charset=utf-8',css:'text/css; charset=utf-8',js:'text/javascript; charset=utf-8',svg:'image/svg+xml',webp:'image/webp',png:'image/png',jpg:'image/jpeg',jpeg:'image/jpeg',woff2:'font/woff2'};
 function createSiteServer(options={}){
   const cache=new Map();
   const auth=createAuthHandler(options);

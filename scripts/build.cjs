@@ -4,11 +4,12 @@ const crypto=require('node:crypto');
 const vm=require('node:vm');
 const root=path.resolve(__dirname,'../dist');
 require('./expanded-catalog.cjs')(root);
+require('./catalog-pages.cjs')(root);
 require('./auth-pages.cjs')(root);
 require('./feed-page.cjs')(root);
 require('./friends-page.cjs')(root);
 require('./chat-profile-pages.cjs')(root);
-const shared=['theme.js','games.js','events-data.js','event-clock.js','navigation.js','training-model.js','training-ui.js','game-effects.js','events-ui.js','academy.js','scroll-motion.js','locales.js','i18n.js','auth.js','pictures.js','feed.js','social.js','chat-attachments.js','chat.js','player.js'];
+const shared=['theme.js','games.js','events-data.js','event-clock.js','navigation.js','training-model.js','training-ui.js','game-effects.js','publisher-updates.js','events-ui.js','academy.js','scroll-motion.js','locales.js','i18n.js','auth.js','pictures.js','feed.js','social.js','chat-attachments.js','chat.js','player.js'];
 fs.writeFileSync(path.join(root,'academy-bundle.js'),shared.map(file=>`/* ${file} */\n${fs.readFileSync(path.join(root,file),'utf8')}`).join('\n;\n'));
 const hash=name=>crypto.createHash('sha256').update(fs.readFileSync(path.join(root,name))).digest('hex').slice(0,12);
 const localeContext={window:{}};
@@ -16,7 +17,7 @@ vm.runInNewContext(fs.readFileSync(path.join(root,'locales.js'),'utf8'),localeCo
 fs.writeFileSync(path.join(root,'locale-base.js'),'window.NEXUS_LOCALES='+JSON.stringify({languages:localeContext.window.NEXUS_LOCALES.languages,rows:[],quickStart:{},fullUrl:'/locales.js?v='+hash('locales.js')})+';');
 const bundles={
  'core-bundle.js':['theme.js','navigation.js','scroll-motion.js','locale-base.js','i18n.js','auth.js'],
- 'learning-bundle.js':['games.js','events-data.js','event-clock.js','training-model.js','training-ui.js','game-effects.js','events-ui.js','academy.js'],
+ 'learning-bundle.js':['games.js','events-data.js','event-clock.js','training-model.js','training-ui.js','game-effects.js','publisher-updates.js','events-ui.js','academy.js'],
  'community-bundle.js':['pictures.js','feed.js','social.js'],
  'messaging-bundle.js':['chat-attachments.js','chat.js','player.js']
 };
@@ -33,7 +34,7 @@ for(const file of pages){
   }
   // Load only the features used on this page. All remain native deferred scripts.
   html=html.replace(/<script src="\/?(?:academy|core|learning|community|messaging)-bundle\.js(?:\?[^\"]*)?" defer><\/script>/g,'');
-  const accountPage=['auth.html','reset-password.html','account.html','admin.html','feed.html','friends.html','chats.html','player.html'].includes(path.basename(file));
+  const accountPage=['library.html','auth.html','reset-password.html','account.html','admin.html','feed.html','friends.html','chats.html','player.html'].includes(path.basename(file));
   const pageBundles=[...(!accountPage?['learning-bundle.js']:[]),'core-bundle.js',...(['account.html','admin.html','feed.html','friends.html','chats.html','player.html'].includes(path.basename(file))?['community-bundle.js']:[]),...(['chats.html','player.html'].includes(path.basename(file))?['messaging-bundle.js']:[])];
   const tags=pageBundles.map(name=>`<script src="/${name}?v=${hash(name)}" defer></script>`).join('');
   html=html.replace(/(<script src="\/?(?:controller|site-common|app)\.js(?:\?[^\"]*)?" defer><\/script>)/,tags+'$1');

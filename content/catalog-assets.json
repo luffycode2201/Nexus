@@ -1,0 +1,154 @@
+{
+  "wildrift": {
+    "logo": "wildrift-logo.jpg",
+    "cover": "wildrift-cover.jpg"
+  },
+  "clashofclans": {
+    "logo": "clashofclans-logo.jpg",
+    "cover": "clashofclans-cover.jpg"
+  },
+  "honorofkings": {
+    "logo": "honorofkings-logo.jpg",
+    "cover": "honorofkings-cover.jpg"
+  },
+  "arenabreakout": {
+    "logo": "arenabreakout-logo.jpg",
+    "cover": "arenabreakout-cover.jpg"
+  },
+  "criticalops": {
+    "logo": "criticalops-logo.jpg",
+    "cover": "criticalops-cover.jpg"
+  },
+  "standoff2": {
+    "logo": "standoff2-logo.jpg",
+    "cover": "standoff2-cover.jpg"
+  },
+  "bloodstrike": {
+    "logo": "bloodstrike-logo.jpg",
+    "cover": "bloodstrike-cover.jpg"
+  },
+  "deltaforce": {
+    "logo": "deltaforce-logo.jpg",
+    "cover": "deltaforce-cover.jpg"
+  },
+  "efootball": {
+    "logo": "efootball-logo.jpg",
+    "cover": "efootball-cover.jpg"
+  },
+  "fcmobile": {
+    "logo": "fcmobile-logo.jpg",
+    "cover": "fcmobile-cover.jpg"
+  },
+  "callofdragons": {
+    "logo": "callofdragons-logo.jpg",
+    "cover": "callofdragons-cover.jpg"
+  },
+  "asphalt": {
+    "logo": "asphalt-logo.jpg",
+    "cover": "asphalt-cover.jpg"
+  },
+  "riseofkingdoms": {
+    "logo": "riseofkingdoms-logo.jpg",
+    "cover": "riseofkingdoms-cover.jpg"
+  },
+  "hearthstone": {
+    "logo": "hearthstone-logo.jpg",
+    "cover": "hearthstone-cover.jpg"
+  },
+  "runeterra": {
+    "logo": "runeterra-logo.jpg",
+    "cover": "runeterra-cover.jpg"
+  },
+  "tft": {
+    "logo": "tft-logo.jpg",
+    "cover": "tft-cover.jpg"
+  },
+  "marvelsnap": {
+    "logo": "marvelsnap-logo.jpg",
+    "cover": "marvelsnap-cover.jpg"
+  },
+  "chess": {
+    "logo": "chess-logo.jpg",
+    "cover": "chess-cover.jpg"
+  },
+  "brawlhallamobile": {
+    "logo": "brawlhallamobile-logo.jpg",
+    "cover": "brawlhallamobile-cover.jpg"
+  },
+  "dota2": {
+    "cover": "dota2-cover.jpg",
+    "logo": "dota2-logo.jpg"
+  },
+  "apex": {
+    "cover": "apex-cover.jpg",
+    "logo": "apex-logo.jpg"
+  },
+  "overwatch2": {
+    "cover": "overwatch2-cover.jpg",
+    "logo": "overwatch2-logo.jpg"
+  },
+  "rainbowsix": {
+    "cover": "rainbowsix-cover.jpg",
+    "logo": "rainbowsix-logo.jpg"
+  },
+  "destiny2": {
+    "cover": "destiny2-cover.jpg",
+    "logo": "destiny2-logo.jpg"
+  },
+  "warframe": {
+    "cover": "warframe-cover.jpg",
+    "logo": "warframe-logo.jpg"
+  },
+  "thefinals": {
+    "cover": "thefinals-cover.jpg",
+    "logo": "thefinals-logo.jpg"
+  },
+  "marvelrivals": {
+    "cover": "marvelrivals-cover.jpg",
+    "logo": "marvelrivals-logo.jpg"
+  },
+  "brawlhalla": {
+    "cover": "brawlhalla-cover.jpg",
+    "logo": "brawlhalla-logo.jpg"
+  },
+  "teamfortress2": {
+    "cover": "teamfortress2-cover.jpg",
+    "logo": "teamfortress2-logo.jpg"
+  },
+  "haloinfinite": {
+    "cover": "haloinfinite-cover.jpg",
+    "logo": "haloinfinite-logo.jpg"
+  },
+  "pathofexile2": {
+    "cover": "pathofexile2-cover.jpg",
+    "logo": "pathofexile2-logo.jpg"
+  },
+  "warthunder": {
+    "cover": "warthunder-cover.jpg",
+    "logo": "warthunder-logo.jpg"
+  },
+  "worldoftanks": {
+    "cover": "worldoftanks-cover.jpg",
+    "logo": "worldoftanks-logo.jpg"
+  },
+  "worldofwarships": {
+    "cover": "worldofwarships-cover.jpg",
+    "logo": "worldofwarships-logo.jpg"
+  },
+  "eldenring": {
+    "cover": "eldenring-cover.jpg",
+    "logo": "eldenring-logo.jpg"
+  },
+  "naraka": {
+    "cover": "naraka-cover.jpg",
+    "logo": "naraka-logo.jpg"
+  },
+  "leagueoflegends": {
+    "cover": "leagueoflegends-cover.jpg",
+    "logo": "leagueoflegends-logo.jpg"
+  },
+  "genshin": {
+    "logo": "genshin-logo.jpg",
+    "cover": "genshin-cover.jpg"
+  }
+}
