@@ -7,7 +7,7 @@ require('./auth-pages.cjs')(root);
 require('./feed-page.cjs')(root);
 require('./friends-page.cjs')(root);
 require('./chat-profile-pages.cjs')(root);
-const shared=['theme.js','games.js','events-data.js','event-clock.js','navigation.js','training-model.js','training-ui.js','game-effects.js','events-ui.js','academy.js','scroll-motion.js','locales.js','i18n.js','auth.js','pictures.js','feed.js','social.js','chat.js','player.js'];
+const shared=['theme.js','games.js','events-data.js','event-clock.js','navigation.js','training-model.js','training-ui.js','game-effects.js','events-ui.js','academy.js','scroll-motion.js','locales.js','i18n.js','auth.js','pictures.js','feed.js','social.js','chat-attachments.js','chat.js','player.js'];
 fs.writeFileSync(path.join(root,'academy-bundle.js'),shared.map(file=>`/* ${file} */\n${fs.readFileSync(path.join(root,file),'utf8')}`).join('\n;\n'));
 const hash=name=>crypto.createHash('sha256').update(fs.readFileSync(path.join(root,name))).digest('hex').slice(0,12);
 const localeContext={window:{}};
@@ -17,7 +17,7 @@ const bundles={
  'core-bundle.js':['theme.js','navigation.js','scroll-motion.js','locale-base.js','i18n.js','auth.js'],
  'learning-bundle.js':['games.js','events-data.js','event-clock.js','training-model.js','training-ui.js','game-effects.js','events-ui.js','academy.js'],
  'community-bundle.js':['pictures.js','feed.js','social.js'],
- 'messaging-bundle.js':['chat.js','player.js']
+ 'messaging-bundle.js':['chat-attachments.js','chat.js','player.js']
 };
 for(const [name,files]of Object.entries(bundles))fs.writeFileSync(path.join(root,name),files.map(file=>`/* ${file} */\n${fs.readFileSync(path.join(root,file),'utf8')}`).join('\n;\n'));
 const pages=fs.readdirSync(root).filter(n=>n.endsWith('.html')).map(n=>path.join(root,n)).concat(fs.readdirSync(path.join(root,'games')).map(n=>path.join(root,'games',n)));
