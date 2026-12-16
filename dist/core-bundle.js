@@ -91,7 +91,7 @@
 
 ;
 /* locale-base.js */
-window.NEXUS_LOCALES={"languages":[["en","English"],["hi","हिन्दी"],["ta","தமிழ்"],["te","తెలుగు"],["kn","ಕನ್ನಡ"],["ml","മലയാളം"]],"rows":[],"quickStart":{},"fullUrl":"/locales.js?v=065ed15641ee"};
+window.NEXUS_LOCALES={"languages":[["en","English"],["hi","हिन्दी"],["ta","தமிழ்"],["te","తెలుగు"],["kn","ಕನ್ನಡ"],["ml","മലയാളം"]],"rows":[],"quickStart":{},"fullUrl":"/locales.js?v=74031e18c223"};
 ;
 /* i18n.js */
 (() => {

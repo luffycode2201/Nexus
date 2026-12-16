@@ -1,0 +1,13 @@
+const fs=require('node:fs'),path=require('node:path');
+const extra=require('../content/additional-games.cjs').map(game=>({...game,checkedOn:'2026-12-17'}));
+module.exports=root=>{
+ const gamesFile=path.join(root,'games.js'),marker='/* Expanded catalog */';let games=fs.readFileSync(gamesFile,'utf8').split(marker)[0].trimEnd();
+ fs.writeFileSync(gamesFile,games+'\n'+marker+'\nwindow.NEXUS_GAMES.push(...'+JSON.stringify(extra)+');\n');
+ const localeFile=path.join(root,'locales.js');let locale=fs.readFileSync(localeFile,'utf8').split('/* Expanded quick starts */')[0].trimEnd();fs.writeFileSync(localeFile,locale+'\n/* Expanded quick starts */\nObject.assign(window.NEXUS_LOCALES.quickStart,'+JSON.stringify(require('../content/additional-quickstarts.cjs'))+');\n');
+ const modelFile=path.join(root,'training-model.js');let model=fs.readFileSync(modelFile,'utf8').replace(/  \/\* Expanded training start \*\/[\s\S]*?  \/\* Expanded training end \*\/\r?\n/,'');
+ const drills={},videos={},labels={};for(const game of extra){drills[game.id]=Object.fromEntries(['aim','positioning','teamwork','consistency'].map((key,i)=>[key,[...game.steps[i],'Review one attempt, then repeat with a single correction.']]));videos[game.id]={title:'Browse '+game.name+' beginner gameplay guides',url:'https://www.youtube.com/results?search_query='+encodeURIComponent(game.name+' beginner fundamentals guide'),credit:'YouTube search · choose a current guide',note:'Search results are not curated. Check the game version and practise one idea at a time.',query:game.name+' beginner improvement practice guide'};if(game.skillLabels)labels[game.id]=game.skillLabels;}
+ model=model.replace('  function buildPlan(',`  /* Expanded training start */\n  const labelsByGame=${JSON.stringify(labels)};\n  Object.assign(drills,${JSON.stringify(drills)});\n  Object.assign(videos,${JSON.stringify(videos)});\n  /* Expanded training end */\n  function buildPlan(`).replace('label:skills[key]','label:(labelsByGame[game]||skills)[key]');fs.writeFileSync(modelFile,model);
+ const template=fs.readFileSync(path.join(__dirname,'game-guide-template.html'),'utf8').replaceAll('VALORANT','{{GAME_TITLE}}'),escape=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ for(const game of extra)fs.writeFileSync(path.join(root,'games',game.id+'.html'),template.replaceAll('{{GAME_ID}}',game.id).replaceAll('{{GAME_TITLE}}',escape(game.fullName)).replaceAll('{{GAME_DESCRIPTION}}',escape(game.description)));
+ for(const name of ['index.html','library.html']){const file=path.join(root,name);let html=fs.readFileSync(file,'utf8').replaceAll('six games','12 games').replaceAll('Six games.','12 games.');fs.writeFileSync(file,html);}
+};

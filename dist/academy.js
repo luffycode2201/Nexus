@@ -15,14 +15,14 @@
   function card(g){const href='/games/'+g.id+'.html';return `<article class="game-card" data-game="${g.id}" style="--game-color:${g.color}"><a class="game-cover" href="${href}" data-guide="${g.id}" aria-label="Open 3D ${escape(g.name)} game guide"><img src="/assets/${g.cover}" alt="${escape(g.fullName)} official artwork" width="600" height="340" loading="lazy" decoding="async"><div class="image-fallback" aria-hidden="true"></div><span class="platform-chip">${g.platform==='pc'?'PC':'MOBILE'}</span><div class="game-logo">${window.NexusFX.logoMarkup(g)}</div></a><div class="game-content"><span class="game-genre">${escape(g.genre)}</span><h4><a href="${href}">${escape(g.name)}</a></h4><p>${escape(g.description)}</p>${window.NexusEvents.preview(g.id)}<div class="card-actions"><a class="button" data-guide="${g.id}" href="${href}" aria-label="Read ${escape(g.name)} beginner guide">Beginner guide <span aria-hidden="true">+</span></a><a class="download-small" href="${escape(g.download)}" target="_blank" rel="noopener noreferrer">${escape(g.downloadLabel)}</a></div></div></article>`}
   function renderCatalog(){
     if(!q('#catalogs'))return;
-    const term=q('#game-search').value.trim().toLowerCase();
-    const visible=games.filter(g=>(platform==='all'||g.platform===platform)&&[g.name,g.fullName,g.genre,g.platform].some(v=>v.toLowerCase().includes(term)));
+    const normalize=text=>text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');const term=normalize(q('#game-search').value.trim());
+    const visible=games.filter(g=>(platform==='all'||g.platform===platform)&&[g.name,g.fullName,g.genre,g.platform].some(v=>normalize(v).includes(term)));
     q('#catalogs').innerHTML=['mobile','pc'].map(p=>{const group=visible.filter(g=>g.platform===p);return group.length?`<section class="catalog" aria-labelledby="${p}-title"><div class="catalog-heading"><span class="platform-symbol">${icons[p]}</span><h3 id="${p}-title">${p==='mobile'?'Mobile games':'PC games'}</h3><span>${group.length} ${group.length===1?'game':'games'} · Beginner guides</span></div><div class="catalog-grid">${group.map(card).join('')}</div></section>`:''}).join('');
-    q('#empty-state').hidden=visible.length!==0;q('#search-status').textContent=`${visible.length} games found`;
+    q('#empty-state').hidden=visible.length!==0;q('#search-status').textContent=`${visible.length} ${visible.length===1?'game':'games'} found`;
     window.NexusFX.attachCatalog();
     all('.game-cover>img').forEach(img=>img.addEventListener('error',()=>{img.hidden=true},{once:true}));
   }
-  all('[data-platform]').forEach(b=>b.addEventListener('click',()=>{platform=b.dataset.platform;all('[data-platform]').forEach(x=>{x.classList.toggle('active',x===b);x.setAttribute('aria-pressed',String(x===b))});renderCatalog()}));
+  all('[data-platform]').forEach(b=>{const count=b.querySelector('span');if(count)count.textContent=String(games.filter(g=>b.dataset.platform==='all'||g.platform===b.dataset.platform).length).padStart(2,'0');b.addEventListener('click',()=>{platform=b.dataset.platform;all('[data-platform]').forEach(x=>{x.classList.toggle('active',x===b);x.setAttribute('aria-pressed',String(x===b))});renderCatalog()})});
   q('#game-search')?.addEventListener('input',renderCatalog);
   q('#clear-search')?.addEventListener('click',()=>{q('#game-search').value='';q('[data-platform="all"]').click();q('#game-search').focus()});
   function rankList(g){return `<ol class="guide-ranks" aria-label="${escape(g.name)} ranks, lowest to highest">${g.ranks.map(r=>`<li>${escape(r)}</li>`).join('')}</ol>`}

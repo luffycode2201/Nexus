@@ -3,6 +3,7 @@ const path=require('node:path');
 const crypto=require('node:crypto');
 const vm=require('node:vm');
 const root=path.resolve(__dirname,'../dist');
+require('./expanded-catalog.cjs')(root);
 require('./auth-pages.cjs')(root);
 require('./feed-page.cjs')(root);
 require('./friends-page.cjs')(root);
