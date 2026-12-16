@@ -3,6 +3,7 @@ const assert=require('node:assert/strict');
 const {createHash}=require('node:crypto');
 const {createSiteServer}=require('../server.cjs');
 const {configuration,userView,ADMIN_EMAIL}=require('../lib/auth.cjs');
+test('new profile/chat login destinations are same-site and reject arbitrary redirect parameters',()=>{const fs=require('node:fs'),vm=require('node:vm'),line=fs.readFileSync('dist/auth.js','utf8').split('\n').find(s=>s.includes('function nextPage(')),next=vm.runInNewContext('('+line.trim()+')',{URL,location:{origin:'https://nexus.example'}}),id='11111111-1111-4111-8111-111111111111';assert.equal(next(new URLSearchParams('next=https://evil.test'),{role:'user'}),'/account.html');assert.equal(next(new URLSearchParams('next=player&player='+id),{role:'user'}),'/player.html?id='+id);assert.equal(next(new URLSearchParams('next=chats&friend='+id),{role:'user'}),'/chats.html?friend='+id);assert.equal(next(new URLSearchParams('next=chats&friend=javascript:bad'),{role:'user'}),'/chats.html')});
 const user={id:'11111111-1111-4111-8111-111111111111',email:'player@example.test',email_confirmed_at:'2026-01-01T00:00:00Z',user_metadata:{display_name:'Player',role:'admin'}};
 const admin={...user,id:'22222222-2222-4222-8222-222222222222',email:ADMIN_EMAIL};
 const env={SUPABASE_URL:'https://project.supabase.co',SUPABASE_PUBLISHABLE_KEY:'sb_publishable_test',NEXUS_SITE_URL:'http://localhost:4173',NEXUS_ADMIN_USER_ID:admin.id};

@@ -5,6 +5,7 @@ This feature is active in the Nexus Supabase project. It uses the existing email
 - My account → Choose your username: save a unique, case-insensitive handle using 3–20 letters, digits or underscores, beginning with a letter. This public username is separate from the display name chosen at signup.
 - My account → Find friends, or Community → Find friends: search by username, send a request, and manage incoming/sent requests and accepted friends.
 - Only the recipient can accept or decline; the sender can cancel a pending request. Either friend can remove the friendship. Duplicate/crossed requests do not silently accept a friendship.
+- Community names/pictures and friends-list usernames open a player's profile. Profiles show public identity and published posts, with request controls and a Message link for accepted friends. Messages are also available from My account, Friends, and Community; see `CHAT_SETUP.md`.
 - Search returns up to 12 matches without emails. Connection lists use cursor pagination, 20 items per page. Requests and friend lists are private to their participants.
 - Sending is limited to 20 requests per hour, with up to 50 pending requests in a recipient's inbox. A declined invitation has a 24-hour retry cooldown; cancelling/removing has a one-minute retry cooldown.
 
