@@ -44,6 +44,7 @@ for(const file of pages){
   if(!html.includes('/feed.css'))html=html.replace('</head>','<link rel="stylesheet" href="/feed.css"></head>');
   if(['account.html','friends.html','chats.html','player.html'].includes(path.basename(file))&&!html.includes('/social.css'))html=html.replace('</head>','<link rel="stylesheet" href="/social.css"></head>');
   if(['chats.html','player.html'].includes(path.basename(file))&&!html.includes('/messaging.css'))html=html.replace('</head>','<link rel="stylesheet" href="/messaging.css"></head>');
+  if(path.basename(file)==='chats.html'&&!html.includes('/chat-layout.css'))html=html.replace('</head>','<link rel="stylesheet" href="/chat-layout.css"></head>');
   if(!html.includes('/header.css'))html=html.replace('</head>','<link rel="stylesheet" href="/header.css"></head>');
   if(!html.match(/<nav\b[\s\S]*?href="\/feed.html"[\s\S]*?<\/nav>/))html=html.replace('</nav>','<a href="/feed.html">Community</a></nav>');
   if(path.basename(file)==='index.html'){
@@ -51,7 +52,7 @@ for(const file of pages){
     if(!html.includes('/controller.js'))html=html.replace(/(<script src="\/app\.js(?:\?[^\"]*)?" defer><\/script>)/,'<script src="/controller.js" defer></script>$1');
   }
   if(!html.includes('rel="preload" href="/assets/fonts/dm-sans'))html=html.replace('</head>','<link rel="preload" href="/assets/fonts/dm-sans-400-700.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/barlow-condensed-800.woff2" as="font" type="font/woff2" crossorigin></head>');
-  html=html.replace(/(href|src)="\/?(fonts\.css|style\.css|academy\.css|expansion\.css|performance\.css|neon-training\.css|languages\.css|auth\.css|feed\.css|social\.css|messaging\.css|header\.css|controller\.css|controller\.js|academy-bundle\.js|app\.js|site-common\.js)(?:\?[^\"]*)?"/g,(_,attr,name)=>`${attr}="/${name}?v=${hash(name)}"`);
+  html=html.replace(/(href|src)="\/?(fonts\.css|style\.css|academy\.css|expansion\.css|performance\.css|neon-training\.css|languages\.css|auth\.css|feed\.css|social\.css|messaging\.css|chat-layout\.css|header\.css|controller\.css|controller\.js|academy-bundle\.js|app\.js|site-common\.js)(?:\?[^\"]*)?"/g,(_,attr,name)=>`${attr}="/${name}?v=${hash(name)}"`);
   fs.writeFileSync(file,html);
 }
 console.log(`Built one shared bundle and versioned local assets for ${pages.length} pages.`);
