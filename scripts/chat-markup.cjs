@@ -19,7 +19,7 @@ module.exports=`
       <header class="chat-room-heading"><button id="chat-back" class="chat-icon-button" type="button" aria-label="Back to conversations">←</button><div id="chat-peer-avatar" class="chat-peer-avatar"><span aria-hidden="true">◇</span></div><div class="chat-peer-info"><h2 id="chat-peer">Your messages</h2><span>PRIVATE SQUAD CHAT</span></div><a id="chat-peer-profile" class="chat-text-action" hidden>Profile ↗</a></header>
       <div class="chat-thread-area"><p id="chat-room-status" class="chat-room-notice" role="status">Choose a friend to start a private conversation.</p>
         <button type="button" id="chat-older" class="chat-text-action" hidden>Load earlier messages</button>
-        <div id="chat-messages" class="chat-messages" role="log" aria-label="Conversation" aria-live="polite" aria-relevant="additions"></div>
+        <div id="chat-messages" class="chat-messages" role="log" aria-label="Conversation" aria-live="polite" aria-relevant="additions" tabindex="0"></div>
         <button type="button" id="chat-new" class="chat-new-pill" hidden>New messages ↓</button>
       </div>
       <form id="chat-send-form" hidden>
