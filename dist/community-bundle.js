@@ -72,7 +72,7 @@
   q('#friends-content').hidden=false;const pages={};let handle=null,searchTerm='',searchVersion=0,busy=false;
   function person(item,kind){const row=el('li','friend-row'),identity=el('div','friend-identity'),name=el('a','friend-profile-link', '@'+item.username);name.href='/player.html?id='+encodeURIComponent(item.user_id);
    if(item.avatar_id)identity.append(window.NexusPictures.photo(item.avatar_id,'Profile picture for '+item.username,'profile-photo'));else identity.append(el('span','feed-avatar',item.username.slice(0,1).toUpperCase()));identity.append(name);row.append(identity);
-   const actions=el('div','friend-actions');if(kind==='friends'||item.relationship==='friend'){const chat=el('a','feed-action','Message ↗');chat.href='/chats.html?friend='+encodeURIComponent(item.request_id||item.id);actions.append(chat)}let choices=[];
+   const actions=el('div','friend-actions');if(kind==='friends'||item.relationship==='friend'){const chat=el('a','neon-nav-link','Message ↗');chat.href='/chats.html?friend='+encodeURIComponent(item.request_id||item.id);actions.append(chat)}let choices=[];
    if(kind==='search'){choices=item.relationship==='incoming'?[['accept','Accept'],['decline','Decline']]:item.relationship==='outgoing'?[['cancel','Cancel request']]:item.relationship==='friend'?[['remove','Remove friend']]:[['request','Add friend']];}
    else choices=kind==='incoming'?[['accept','Accept'],['decline','Decline']]:kind==='outgoing'?[['cancel','Cancel request']]:[['remove','Remove friend']];
    for(const [action,label]of choices){const button=el('button','feed-action',label);button.type='button';button.disabled=!handle;button.addEventListener('click',()=>act(action,item));actions.append(button)}row.append(actions);return row;
