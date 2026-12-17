@@ -2,53 +2,13 @@
   "version": 1,
   "timezone": "Asia/Kolkata",
   "schedule": "Daily at 00:00 IST",
-  "attemptedAt": "2026-12-16T20:39:22.237Z",
+  "attemptedAt": "2026-12-17T19:14:14.839Z",
   "games": {
-    "codm": {
-      "name": "COD Mobile",
-      "source": "https://www.callofduty.com/mobile",
-      "attemptedAt": "2026-12-16T20:39:22.237Z",
-      "lastSuccessfulAt": "2026-12-16T20:39:22.237Z",
-      "status": "ok",
-      "items": [
-        {
-          "title": "COD Mobile — store release notes",
-          "excerpt": "New themed season, with 50 tiers of rewards in the Battle Pass. All new content: new maps, characters,",
-          "publishedAt": "2026-11-09T00:00:00.000Z",
-          "publishedDateOnly": true,
-          "publishedLabel": "Store updated",
-          "url": "https://play.google.com/store/apps/details?id=com.activision.callofduty.shooter",
-          "start": null,
-          "end": null,
-          "id": "d217930343d3af59"
-        }
-      ]
-    },
-    "bgmi": {
-      "name": "BGMI Mobile",
-      "source": "https://www.battlegroundsmobileindia.com/",
-      "attemptedAt": "2026-12-16T20:39:22.237Z",
-      "lastSuccessfulAt": "2026-12-16T20:39:22.237Z",
-      "status": "ok",
-      "items": [
-        {
-          "title": "BGMI Mobile — store release notes",
-          "excerpt": "Arctic Chronicles Theme Mode New Royale Pass New Epic Gold Spin: #LetsGetSpinning",
-          "publishedAt": "2026-11-08T00:00:00.000Z",
-          "publishedDateOnly": true,
-          "publishedLabel": "Store updated",
-          "url": "https://play.google.com/store/apps/details?id=com.pubg.imobile",
-          "start": null,
-          "end": null,
-          "id": "565164db2c8fa04a"
-        }
-      ]
-    },
     "valorant": {
       "name": "VALORANT",
       "source": "https://playvalorant.com/en-us/",
-      "attemptedAt": "2026-12-16T20:39:22.237Z",
-      "lastSuccessfulAt": "2026-12-16T20:39:22.237Z",
+      "attemptedAt": "2026-12-17T19:14:14.839Z",
+      "lastSuccessfulAt": "2026-12-17T19:14:14.839Z",
       "status": "ok",
       "items": [
         {
@@ -80,11 +40,51 @@
         }
       ]
     },
+    "codm": {
+      "name": "COD Mobile",
+      "source": "https://www.callofduty.com/mobile",
+      "attemptedAt": "2026-12-17T19:14:14.839Z",
+      "lastSuccessfulAt": "2026-12-17T19:14:14.839Z",
+      "status": "ok",
+      "items": [
+        {
+          "title": "COD Mobile — store release notes",
+          "excerpt": "New themed season, with 50 tiers of rewards in the Battle Pass. All new content: new maps, characters,",
+          "publishedAt": "2026-11-09T00:00:00.000Z",
+          "publishedDateOnly": true,
+          "publishedLabel": "Store updated",
+          "url": "https://play.google.com/store/apps/details?id=com.activision.callofduty.shooter",
+          "start": null,
+          "end": null,
+          "id": "d217930343d3af59"
+        }
+      ]
+    },
+    "bgmi": {
+      "name": "BGMI Mobile",
+      "source": "https://www.battlegroundsmobileindia.com/",
+      "attemptedAt": "2026-12-17T19:14:14.839Z",
+      "lastSuccessfulAt": "2026-12-17T19:14:14.839Z",
+      "status": "ok",
+      "items": [
+        {
+          "title": "BGMI Mobile — store release notes",
+          "excerpt": "Arctic Chronicles Theme Mode New Royale Pass New Epic Gold Spin: #LetsGetSpinning",
+          "publishedAt": "2026-11-08T00:00:00.000Z",
+          "publishedDateOnly": true,
+          "publishedLabel": "Store updated",
+          "url": "https://play.google.com/store/apps/details?id=com.pubg.imobile",
+          "start": null,
+          "end": null,
+          "id": "565164db2c8fa04a"
+        }
+      ]
+    },
     "freefire": {
       "name": "Free Fire",
       "source": "https://ff.garena.com/en/",
-      "attemptedAt": "2026-12-16T20:39:22.237Z",
-      "lastSuccessfulAt": "2026-12-16T20:39:22.237Z",
+      "attemptedAt": "2026-12-17T19:14:14.839Z",
+      "lastSuccessfulAt": "2026-12-17T19:14:14.839Z",
       "status": "ok",
       "items": [
         {
@@ -103,8 +103,8 @@
     "brawlstars": {
       "name": "Brawl Stars",
       "source": "https://supercell.com/brawlstars/en/blog/",
-      "attemptedAt": "2026-12-16T20:39:22.237Z",
-      "lastSuccessfulAt": "2026-12-16T20:39:22.237Z",
+      "attemptedAt": "2026-12-17T19:14:14.839Z",
+      "lastSuccessfulAt": "2026-12-17T19:14:14.839Z",
       "status": "ok",
       "items": [
         {
@@ -123,8 +123,8 @@
     "clashroyale": {
       "name": "Clash Royale",
       "source": "https://supercell.com/en/games/clashroyale/blog/",
-      "attemptedAt": "2026-12-16T20:39:22.237Z",
-      "lastSuccessfulAt": "2026-12-16T20:39:22.237Z",
+      "attemptedAt": "2026-12-17T19:14:14.839Z",
+      "lastSuccessfulAt": "2026-12-17T19:14:14.839Z",
       "status": "ok",
       "items": [
         {
@@ -143,8 +143,8 @@
     "pubgpc": {
       "name": "PUBG PC",
       "source": "https://pubg.com/en/",
-      "attemptedAt": "2026-12-16T20:39:22.237Z",
-      "lastSuccessfulAt": "2026-12-16T20:39:22.237Z",
+      "attemptedAt": "2026-12-17T19:14:14.839Z",
+      "lastSuccessfulAt": "2026-12-17T19:14:14.839Z",
       "status": "ok",
       "items": [
         {
@@ -179,10 +179,28 @@
     "fortnite": {
       "name": "Fortnite",
       "source": "https://www.youtube.com/@Fortnite",
-      "attemptedAt": "2026-12-16T20:39:22.237Z",
-      "lastSuccessfulAt": "2026-12-16T20:39:22.237Z",
+      "attemptedAt": "2026-12-17T19:14:14.839Z",
+      "lastSuccessfulAt": "2026-12-17T19:14:14.839Z",
       "status": "ok",
       "items": [
+        {
+          "title": "Winterfest 2026 | Gameplay Trailer",
+          "excerpt": "Official Fortnite video announcement. Watch the publisher’s channel for the full reveal and current details.",
+          "url": "https://www.youtube.com/watch?v=M6yf0So6L34",
+          "publishedAt": "2026-12-17T11:00:27.000Z",
+          "start": null,
+          "end": null,
+          "id": "2969f74bf97baa68"
+        },
+        {
+          "title": "14 presents are waiting for you along with festive cosmetics, a cozy n cute new Sprite and more ❄️",
+          "excerpt": "Official Fortnite video announcement. Watch the publisher’s channel for the full reveal and current details.",
+          "url": "https://www.youtube.com/watch?v=5_2bdWKEIf8",
+          "publishedAt": "2026-12-17T11:00:01.000Z",
+          "start": null,
+          "end": null,
+          "id": "8bb1179c71397091"
+        },
         {
           "title": "Piggies, we have some bad news... 🐷",
           "excerpt": "Official Fortnite video announcement. Watch the publisher’s channel for the full reveal and current details.",
@@ -191,34 +209,34 @@
           "start": null,
           "end": null,
           "id": "137d4a13cfab1b2b"
-        },
-        {
-          "title": "Drop into Doomsday Island and fight alongside the Avengers or Doctor Doom!",
-          "excerpt": "Official Fortnite video announcement. Watch the publisher’s channel for the full reveal and current details.",
-          "url": "https://www.youtube.com/watch?v=PsgzyDTFl_k",
-          "publishedAt": "2026-12-14T14:10:36.000Z",
-          "start": null,
-          "end": null,
-          "id": "dc4bfca7fd085a93"
-        },
-        {
-          "title": "Doomsday x Fortnite Reload | Trailer",
-          "excerpt": "Official Fortnite video announcement. Watch the publisher’s channel for the full reveal and current details.",
-          "url": "https://www.youtube.com/watch?v=3W4r9k3NP6k",
-          "publishedAt": "2026-12-14T14:05:50.000Z",
-          "start": null,
-          "end": null,
-          "id": "954ca7de4b22a72b"
         }
       ]
     },
     "cs2": {
       "name": "Counter-Strike 2",
       "source": "https://www.counter-strike.net/news",
-      "attemptedAt": "2026-12-16T20:39:22.237Z",
-      "lastSuccessfulAt": "2026-12-16T20:39:22.237Z",
+      "attemptedAt": "2026-12-17T19:14:14.839Z",
+      "lastSuccessfulAt": "2026-12-17T19:14:14.839Z",
       "status": "ok",
       "items": [
+        {
+          "title": "Counter-Strike 2 Update",
+          "excerpt": "Official publisher announcement. Open the source for the full patch notes, event rules, and platform details.",
+          "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463726828",
+          "publishedAt": "2026-12-16T23:09:53.000Z",
+          "start": null,
+          "end": null,
+          "id": "bdf287ead60c0dfd"
+        },
+        {
+          "title": "FURIA, Champions of Singapore",
+          "excerpt": "Official publisher announcement. Open the source for the full patch notes, event rules, and platform details.",
+          "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463726825",
+          "publishedAt": "2026-12-16T23:09:34.000Z",
+          "start": null,
+          "end": null,
+          "id": "915f0a2ded5b7704"
+        },
         {
           "title": "The PGL Singapore Major Grand Finals",
           "excerpt": "Official publisher announcement. Open the source for the full patch notes, event rules, and platform details.",
@@ -227,52 +245,14 @@
           "start": null,
           "end": null,
           "id": "a50f182a9e4643e1"
-        },
-        {
-          "title": "Playoffs at the PGL Singapore Major",
-          "excerpt": "Official publisher announcement. Open the source for the full patch notes, event rules, and platform details.",
-          "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567592272",
-          "publishedAt": "2026-12-08T17:21:42.000Z",
-          "start": null,
-          "end": null,
-          "id": "a0ad0a3d041d3a1b"
-        },
-        {
-          "title": "Counter-Strike 2 Update",
-          "excerpt": "Official publisher announcement. Open the source for the full patch notes, event rules, and platform details.",
-          "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1849827110444052",
-          "publishedAt": "2026-11-23T23:02:07.000Z",
-          "start": null,
-          "end": null,
-          "id": "7ac376396fbdead2"
-        }
-      ]
-    },
-    "unite": {
-      "name": "Pokémon UNITE",
-      "source": "https://unite.pokemon.com/en-us/news/",
-      "attemptedAt": "2026-12-16T20:39:22.237Z",
-      "lastSuccessfulAt": "2026-12-16T20:39:22.237Z",
-      "status": "ok",
-      "items": [
-        {
-          "title": "Pokémon UNITE — store release update",
-          "excerpt": "The official store lists an updated release. Open the publisher source for version details; no written release notes were supplied.",
-          "publishedAt": "2026-11-26T00:00:00.000Z",
-          "publishedDateOnly": true,
-          "publishedLabel": "Store updated",
-          "url": "https://play.google.com/store/apps/details?id=jp.pokemon.pokemonunite",
-          "start": null,
-          "end": null,
-          "id": "6ac2a73db9278f94"
         }
       ]
     },
     "codpc": {
       "name": "COD PC",
       "source": "https://www.callofduty.com/warzone",
-      "attemptedAt": "2026-12-16T20:39:22.237Z",
-      "lastSuccessfulAt": "2026-12-16T20:39:22.237Z",
+      "attemptedAt": "2026-12-17T19:14:14.839Z",
+      "lastSuccessfulAt": "2026-12-17T19:14:14.839Z",
       "status": "ok",
       "items": [
         {
@@ -304,31 +284,51 @@
         }
       ]
     },
-    "honorofkings": {
-      "name": "Honor of Kings",
-      "source": "https://www.honorofkings.com/",
-      "attemptedAt": "2026-12-16T20:39:22.237Z",
-      "lastSuccessfulAt": "2026-12-16T20:39:22.237Z",
+    "clashofclans": {
+      "name": "Clash of Clans",
+      "source": "https://supercell.com/en/games/clashofclans/",
+      "attemptedAt": "2026-12-17T19:14:14.839Z",
+      "lastSuccessfulAt": "2026-12-17T19:14:14.839Z",
       "status": "ok",
       "items": [
         {
-          "title": "Honor of Kings — store release notes",
-          "excerpt": "Update Content 1. Arke's first-ever Legend skin, Phantom Reborn, is coming soon! 2. Hero Balance Adjustments a) Mechanics",
-          "publishedAt": "2026-12-01T00:00:00.000Z",
+          "title": "Clash of Clans — store release notes",
+          "excerpt": "Game Fixes & Improvements · Quit Bugging Me: A number of game bugs have been squashed in the",
+          "publishedAt": "2026-12-11T00:00:00.000Z",
           "publishedDateOnly": true,
           "publishedLabel": "Store updated",
-          "url": "https://play.google.com/store/apps/details?id=com.levelinfinite.sgameGlobal",
+          "url": "https://play.google.com/store/apps/details?id=com.supercell.clashofclans",
           "start": null,
           "end": null,
-          "id": "67c629acf4a69e06"
+          "id": "251808e04d301acb"
+        }
+      ]
+    },
+    "unite": {
+      "name": "Pokémon UNITE",
+      "source": "https://unite.pokemon.com/en-us/news/",
+      "attemptedAt": "2026-12-17T19:14:14.839Z",
+      "lastSuccessfulAt": "2026-12-17T19:14:14.839Z",
+      "status": "ok",
+      "items": [
+        {
+          "title": "Pokémon UNITE — store release update",
+          "excerpt": "The official store lists an updated release. Open the publisher source for version details; no written release notes were supplied.",
+          "publishedAt": "2026-11-26T00:00:00.000Z",
+          "publishedDateOnly": true,
+          "publishedLabel": "Store updated",
+          "url": "https://play.google.com/store/apps/details?id=jp.pokemon.pokemonunite",
+          "start": null,
+          "end": null,
+          "id": "6ac2a73db9278f94"
         }
       ]
     },
     "rocketleague": {
       "name": "Rocket League",
       "source": "https://www.rocketleague.com/news",
-      "attemptedAt": "2026-12-16T20:39:22.237Z",
-      "lastSuccessfulAt": "2026-12-16T20:39:22.237Z",
+      "attemptedAt": "2026-12-17T19:14:14.839Z",
+      "lastSuccessfulAt": "2026-12-17T19:14:14.839Z",
       "status": "ok",
       "items": [
         {
@@ -360,51 +360,51 @@
         }
       ]
     },
-    "clashofclans": {
-      "name": "Clash of Clans",
-      "source": "https://supercell.com/en/games/clashofclans/",
-      "attemptedAt": "2026-12-16T20:39:22.237Z",
-      "lastSuccessfulAt": "2026-12-16T20:39:22.237Z",
+    "honorofkings": {
+      "name": "Honor of Kings",
+      "source": "https://www.honorofkings.com/",
+      "attemptedAt": "2026-12-17T19:14:14.839Z",
+      "lastSuccessfulAt": "2026-12-17T19:14:14.839Z",
       "status": "ok",
       "items": [
         {
-          "title": "Clash of Clans — store release notes",
-          "excerpt": "Game Fixes & Improvements · Quit Bugging Me: A number of game bugs have been squashed in the",
-          "publishedAt": "2026-12-11T00:00:00.000Z",
+          "title": "Honor of Kings — store release notes",
+          "excerpt": "Update Content 1. Arke's first-ever Legend skin, Phantom Reborn, is coming soon! 2. Hero Balance Adjustments a) Mechanics",
+          "publishedAt": "2026-12-02T00:00:00.000Z",
           "publishedDateOnly": true,
           "publishedLabel": "Store updated",
-          "url": "https://play.google.com/store/apps/details?id=com.supercell.clashofclans",
+          "url": "https://play.google.com/store/apps/details?id=com.levelinfinite.sgameGlobal",
           "start": null,
           "end": null,
-          "id": "251808e04d301acb"
+          "id": "67c629acf4a69e06"
         }
       ]
     },
-    "wildrift": {
-      "name": "League of Legends: Wild Rift",
-      "source": "https://wildrift.leagueoflegends.com/",
-      "attemptedAt": "2026-12-16T20:39:22.237Z",
-      "lastSuccessfulAt": "2026-12-16T20:39:22.237Z",
+    "arenabreakout": {
+      "name": "Arena Breakout",
+      "source": "https://www.arenabreakout.com/",
+      "attemptedAt": "2026-12-17T19:14:14.839Z",
+      "lastSuccessfulAt": "2026-12-17T19:14:14.839Z",
       "status": "ok",
       "items": [
         {
-          "title": "League of Legends: Wild Rift — store release notes",
-          "excerpt": "The spotlight’s on and Patch 7.3: Center Stage is ready to make some noise! From September on: •",
-          "publishedAt": "2026-09-12T00:00:00.000Z",
+          "title": "Arena Breakout — store release notes",
+          "excerpt": "[New Map: Airport] Guoyapos International Airport is located in the south of Guoyapos. Initially, it primarily served foreign",
+          "publishedAt": "2026-10-18T00:00:00.000Z",
           "publishedDateOnly": true,
           "publishedLabel": "Store updated",
-          "url": "https://play.google.com/store/apps/details?id=com.riotgames.league.wildrift",
+          "url": "https://play.google.com/store/apps/details?id=com.proximabeta.mf.uamo",
           "start": null,
           "end": null,
-          "id": "3145d0c9836244bb"
+          "id": "29316746a4227fcc"
         }
       ]
     },
     "standoff2": {
       "name": "Standoff 2",
       "source": "https://standoff2.com/",
-      "attemptedAt": "2026-12-16T20:39:22.237Z",
-      "lastSuccessfulAt": "2026-12-16T20:39:22.237Z",
+      "attemptedAt": "2026-12-17T19:14:14.839Z",
+      "lastSuccessfulAt": "2026-12-17T19:14:14.839Z",
       "status": "ok",
       "items": [
         {
@@ -420,11 +420,31 @@
         }
       ]
     },
+    "wildrift": {
+      "name": "League of Legends: Wild Rift",
+      "source": "https://wildrift.leagueoflegends.com/",
+      "attemptedAt": "2026-12-17T19:14:14.839Z",
+      "lastSuccessfulAt": "2026-12-17T19:14:14.839Z",
+      "status": "ok",
+      "items": [
+        {
+          "title": "League of Legends: Wild Rift — store release notes",
+          "excerpt": "The spotlight’s on and Patch 7.3: Center Stage is ready to make some noise! From September on: •",
+          "publishedAt": "2026-12-16T00:00:00.000Z",
+          "publishedDateOnly": true,
+          "publishedLabel": "Store updated",
+          "url": "https://play.google.com/store/apps/details?id=com.riotgames.league.wildrift",
+          "start": null,
+          "end": null,
+          "id": "3145d0c9836244bb"
+        }
+      ]
+    },
     "bloodstrike": {
       "name": "Blood Strike",
       "source": "https://www.blood-strike.com/",
-      "attemptedAt": "2026-12-16T20:39:22.237Z",
-      "lastSuccessfulAt": "2026-12-16T20:39:22.237Z",
+      "attemptedAt": "2026-12-17T19:14:14.839Z",
+      "lastSuccessfulAt": "2026-12-17T19:14:14.839Z",
       "status": "ok",
       "items": [
         {
@@ -443,14 +463,14 @@
     "criticalops": {
       "name": "Critical Ops",
       "source": "https://criticalopsgame.com/",
-      "attemptedAt": "2026-12-16T20:39:22.237Z",
-      "lastSuccessfulAt": "2026-12-16T20:39:22.237Z",
+      "attemptedAt": "2026-12-17T19:14:14.839Z",
+      "lastSuccessfulAt": "2026-12-17T19:14:14.839Z",
       "status": "ok",
       "items": [
         {
           "title": "Critical Ops — store release notes",
           "excerpt": "Server authoritative movement",
-          "publishedAt": "2026-12-15T00:00:00.000Z",
+          "publishedAt": "2026-12-17T00:00:00.000Z",
           "publishedDateOnly": true,
           "publishedLabel": "Store updated",
           "url": "https://play.google.com/store/apps/details?id=com.criticalforceentertainment.criticalops",
@@ -460,31 +480,11 @@
         }
       ]
     },
-    "arenabreakout": {
-      "name": "Arena Breakout",
-      "source": "https://www.arenabreakout.com/",
-      "attemptedAt": "2026-12-16T20:39:22.237Z",
-      "lastSuccessfulAt": "2026-12-16T20:39:22.237Z",
-      "status": "ok",
-      "items": [
-        {
-          "title": "Arena Breakout — store release notes",
-          "excerpt": "[New Map: Airport] Guoyapos International Airport is located in the south of Guoyapos. Initially, it primarily served foreign",
-          "publishedAt": "2026-10-18T00:00:00.000Z",
-          "publishedDateOnly": true,
-          "publishedLabel": "Store updated",
-          "url": "https://play.google.com/store/apps/details?id=com.proximabeta.mf.uamo",
-          "start": null,
-          "end": null,
-          "id": "29316746a4227fcc"
-        }
-      ]
-    },
     "deltaforce": {
       "name": "Delta Force",
       "source": "https://www.playdeltaforce.com/",
-      "attemptedAt": "2026-12-16T20:39:22.237Z",
-      "lastSuccessfulAt": "2026-12-16T20:39:22.237Z",
+      "attemptedAt": "2026-12-17T19:14:14.839Z",
+      "lastSuccessfulAt": "2026-12-17T19:14:14.839Z",
       "status": "ok",
       "items": [
         {
@@ -500,31 +500,11 @@
         }
       ]
     },
-    "efootball": {
-      "name": "eFootball",
-      "source": "https://www.konami.com/efootball/",
-      "attemptedAt": "2026-12-16T20:39:22.237Z",
-      "lastSuccessfulAt": "2026-12-16T20:39:22.237Z",
-      "status": "ok",
-      "items": [
-        {
-          "title": "eFootball — store release notes",
-          "excerpt": "■ Feature Addition and Changes ・ Added the new feature Community, through which users can interact together in",
-          "publishedAt": "2026-11-16T00:00:00.000Z",
-          "publishedDateOnly": true,
-          "publishedLabel": "Store updated",
-          "url": "https://play.google.com/store/apps/details?id=jp.konami.pesam",
-          "start": null,
-          "end": null,
-          "id": "6876425249c17ddb"
-        }
-      ]
-    },
     "fcmobile": {
       "name": "EA SPORTS FC Mobile",
       "source": "https://www.ea.com/games/ea-sports-fc/fc-mobile",
-      "attemptedAt": "2026-12-16T20:39:22.237Z",
-      "lastSuccessfulAt": "2026-12-16T20:39:22.237Z",
+      "attemptedAt": "2026-12-17T19:14:14.839Z",
+      "lastSuccessfulAt": "2026-12-17T19:14:14.839Z",
       "status": "ok",
       "items": [
         {
@@ -540,31 +520,31 @@
         }
       ]
     },
-    "asphalt": {
-      "name": "Asphalt Legends",
-      "source": "https://asphaltlegends.com/",
-      "attemptedAt": "2026-12-16T20:39:22.237Z",
-      "lastSuccessfulAt": "2026-12-16T20:39:22.237Z",
+    "efootball": {
+      "name": "eFootball",
+      "source": "https://www.konami.com/efootball/",
+      "attemptedAt": "2026-12-17T19:14:14.839Z",
+      "lastSuccessfulAt": "2026-12-17T19:14:14.839Z",
       "status": "ok",
       "items": [
         {
-          "title": "Asphalt Legends — store release notes",
-          "excerpt": "Our most festive of updates features 2 new Seasons: Shell and Snow, and First Lap! New Cars 8",
-          "publishedAt": "2026-12-03T00:00:00.000Z",
+          "title": "eFootball — store release notes",
+          "excerpt": "■ Updates and Additions ・ Updated various in-game data. Fixes for various other issues were also applied in",
+          "publishedAt": "2026-12-14T00:00:00.000Z",
           "publishedDateOnly": true,
           "publishedLabel": "Store updated",
-          "url": "https://play.google.com/store/apps/details?id=com.gameloft.android.ANMP.GloftA9HM",
+          "url": "https://play.google.com/store/apps/details?id=jp.konami.pesam",
           "start": null,
           "end": null,
-          "id": "23b925b0b6bc6889"
+          "id": "e47746f78be3c779"
         }
       ]
     },
     "callofdragons": {
       "name": "Call of Dragons",
       "source": "https://callofdragons.farlightgames.com/",
-      "attemptedAt": "2026-12-16T20:39:22.237Z",
-      "lastSuccessfulAt": "2026-12-16T20:39:22.237Z",
+      "attemptedAt": "2026-12-17T19:14:14.839Z",
+      "lastSuccessfulAt": "2026-12-17T19:14:14.839Z",
       "status": "ok",
       "items": [
         {
@@ -580,31 +560,31 @@
         }
       ]
     },
-    "riseofkingdoms": {
-      "name": "Rise of Kingdoms",
-      "source": "https://rok.lilith.com/",
-      "attemptedAt": "2026-12-16T20:39:22.237Z",
-      "lastSuccessfulAt": "2026-12-16T20:39:22.237Z",
+    "asphalt": {
+      "name": "Asphalt Legends",
+      "source": "https://asphaltlegends.com/",
+      "attemptedAt": "2026-12-17T19:14:14.839Z",
+      "lastSuccessfulAt": "2026-12-17T19:14:14.839Z",
       "status": "ok",
       "items": [
         {
-          "title": "Rise of Kingdoms — store release notes",
-          "excerpt": "A new Season of Conquest story, March of the Legions, is coming soon! In this story, governors can",
-          "publishedAt": "2026-11-24T00:00:00.000Z",
+          "title": "Asphalt Legends — store release notes",
+          "excerpt": "Our most festive of updates features 2 new Seasons: Shell and Snow, and First Lap! New Cars 8",
+          "publishedAt": "2026-12-03T00:00:00.000Z",
           "publishedDateOnly": true,
           "publishedLabel": "Store updated",
-          "url": "https://play.google.com/store/apps/details?id=com.lilithgame.roc.gp",
+          "url": "https://play.google.com/store/apps/details?id=com.gameloft.android.ANMP.GloftA9HM",
           "start": null,
           "end": null,
-          "id": "49813a21d9d35ed7"
+          "id": "23b925b0b6bc6889"
         }
       ]
     },
     "hearthstone": {
       "name": "Hearthstone",
       "source": "https://hearthstone.blizzard.com/",
-      "attemptedAt": "2026-12-16T20:39:22.237Z",
-      "lastSuccessfulAt": "2026-12-16T20:39:22.237Z",
+      "attemptedAt": "2026-12-17T19:14:14.839Z",
+      "lastSuccessfulAt": "2026-12-17T19:14:14.839Z",
       "status": "ok",
       "items": [
         {
@@ -620,11 +600,31 @@
         }
       ]
     },
+    "riseofkingdoms": {
+      "name": "Rise of Kingdoms",
+      "source": "https://rok.lilith.com/",
+      "attemptedAt": "2026-12-17T19:14:14.839Z",
+      "lastSuccessfulAt": "2026-12-17T19:14:14.839Z",
+      "status": "ok",
+      "items": [
+        {
+          "title": "Rise of Kingdoms — store release notes",
+          "excerpt": "A new Season of Conquest story, March of the Legions, is coming soon! In this story, governors can",
+          "publishedAt": "2026-11-25T00:00:00.000Z",
+          "publishedDateOnly": true,
+          "publishedLabel": "Store updated",
+          "url": "https://play.google.com/store/apps/details?id=com.lilithgame.roc.gp",
+          "start": null,
+          "end": null,
+          "id": "49813a21d9d35ed7"
+        }
+      ]
+    },
     "tft": {
       "name": "Teamfight Tactics",
       "source": "https://teamfighttactics.leagueoflegends.com/",
-      "attemptedAt": "2026-12-16T20:39:22.237Z",
-      "lastSuccessfulAt": "2026-12-16T20:39:22.237Z",
+      "attemptedAt": "2026-12-17T19:14:14.839Z",
+      "lastSuccessfulAt": "2026-12-17T19:14:14.839Z",
       "status": "ok",
       "items": [
         {
@@ -640,31 +640,11 @@
         }
       ]
     },
-    "runeterra": {
-      "name": "Legends of Runeterra",
-      "source": "https://playruneterra.com/",
-      "attemptedAt": "2026-12-16T20:39:22.237Z",
-      "lastSuccessfulAt": "2026-12-16T20:39:22.237Z",
-      "status": "ok",
-      "items": [
-        {
-          "title": "Legends of Runeterra — store release notes",
-          "excerpt": "The Wicked Path event continues, and none will stand in your way. Lissandra and Vladimir bring their dark",
-          "publishedAt": "2026-11-30T00:00:00.000Z",
-          "publishedDateOnly": true,
-          "publishedLabel": "Store updated",
-          "url": "https://play.google.com/store/apps/details?id=com.riotgames.legendsofruneterra",
-          "start": null,
-          "end": null,
-          "id": "b81160a818946af8"
-        }
-      ]
-    },
     "marvelsnap": {
       "name": "MARVEL SNAP",
       "source": "https://www.marvelsnap.com/",
-      "attemptedAt": "2026-12-16T20:39:22.237Z",
-      "lastSuccessfulAt": "2026-12-16T20:39:22.237Z",
+      "attemptedAt": "2026-12-17T19:14:14.839Z",
+      "lastSuccessfulAt": "2026-12-17T19:14:14.839Z",
       "status": "ok",
       "items": [
         {
@@ -683,8 +663,8 @@
     "chess": {
       "name": "Chess.com",
       "source": "https://www.chess.com/",
-      "attemptedAt": "2026-12-16T20:39:22.237Z",
-      "lastSuccessfulAt": "2026-12-16T20:39:22.237Z",
+      "attemptedAt": "2026-12-17T19:14:14.839Z",
+      "lastSuccessfulAt": "2026-12-17T19:14:14.839Z",
       "status": "ok",
       "items": [
         {
@@ -700,11 +680,31 @@
         }
       ]
     },
+    "runeterra": {
+      "name": "Legends of Runeterra",
+      "source": "https://playruneterra.com/",
+      "attemptedAt": "2026-12-17T19:14:14.839Z",
+      "lastSuccessfulAt": "2026-12-17T19:14:14.839Z",
+      "status": "ok",
+      "items": [
+        {
+          "title": "Legends of Runeterra — store release notes",
+          "excerpt": "The Wicked Path event continues, and none will stand in your way. Lissandra and Vladimir bring their dark",
+          "publishedAt": "2026-11-30T00:00:00.000Z",
+          "publishedDateOnly": true,
+          "publishedLabel": "Store updated",
+          "url": "https://play.google.com/store/apps/details?id=com.riotgames.legendsofruneterra",
+          "start": null,
+          "end": null,
+          "id": "b81160a818946af8"
+        }
+      ]
+    },
     "brawlhallamobile": {
       "name": "Brawlhalla Mobile",
       "source": "https://www.brawlhalla.com/",
-      "attemptedAt": "2026-12-16T20:39:22.237Z",
-      "lastSuccessfulAt": "2026-12-16T20:39:22.237Z",
+      "attemptedAt": "2026-12-17T19:14:14.839Z",
+      "lastSuccessfulAt": "2026-12-17T19:14:14.839Z",
       "status": "ok",
       "items": [
         {
@@ -720,47 +720,47 @@
         }
       ]
     },
-    "overwatch2": {
-      "name": "Overwatch 2",
-      "source": "https://store.steampowered.com/news/app/2357570",
-      "attemptedAt": "2026-12-16T20:39:22.237Z",
-      "lastSuccessfulAt": "2026-12-16T20:39:22.237Z",
+    "dota2": {
+      "name": "Dota 2",
+      "source": "https://store.steampowered.com/news/app/570",
+      "attemptedAt": "2026-12-17T19:14:14.839Z",
+      "lastSuccessfulAt": "2026-12-17T19:14:14.839Z",
       "status": "ok",
       "items": [
         {
-          "title": "Welcome to Winter Wanderland",
+          "title": "NEW HERO: BEX & BOGG",
           "excerpt": "Official publisher announcement. Open the source for the full patch notes, event rules, and platform details.",
-          "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567593100",
-          "publishedAt": "2026-12-08T21:38:45.000Z",
+          "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137112094",
+          "publishedAt": "2026-12-09T22:08:52.000Z",
           "start": null,
           "end": null,
-          "id": "75be04ae3cba1372"
+          "id": "7736f046d1d4d9ce"
         },
         {
-          "title": "Shot in the Dark | Hudson Hero Trailer",
+          "title": "Dota 2 Update - 12/7/2026",
           "excerpt": "Official publisher announcement. Open the source for the full patch notes, event rules, and platform details.",
-          "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567593097",
-          "publishedAt": "2026-12-08T21:38:02.000Z",
+          "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567589435",
+          "publishedAt": "2026-12-07T23:52:43.000Z",
           "start": null,
           "end": null,
-          "id": "501bf2cbf0d4f7ce"
+          "id": "b9113ccd53fd4d7c"
         },
         {
-          "title": "Overwatch Reign of Talon - Season 6: Chasing Shadows Now Live",
+          "title": "The Dark Carnival Returns: Cosmic Chaos is Here",
           "excerpt": "Official publisher announcement. Open the source for the full patch notes, event rules, and platform details.",
-          "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567592703",
-          "publishedAt": "2026-12-08T19:05:09.000Z",
+          "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567570780",
+          "publishedAt": "2026-12-03T00:25:01.000Z",
           "start": null,
           "end": null,
-          "id": "142326a98d0ea9bb"
+          "id": "ada8e60da8ebf2f1"
         }
       ]
     },
     "apex": {
       "name": "Apex Legends",
       "source": "https://store.steampowered.com/news/app/1172470",
-      "attemptedAt": "2026-12-16T20:39:22.237Z",
-      "lastSuccessfulAt": "2026-12-16T20:39:22.237Z",
+      "attemptedAt": "2026-12-17T19:14:14.839Z",
+      "lastSuccessfulAt": "2026-12-17T19:14:14.839Z",
       "status": "ok",
       "items": [
         {
@@ -795,10 +795,19 @@
     "rainbowsix": {
       "name": "Rainbow Six Siege",
       "source": "https://store.steampowered.com/news/app/359550",
-      "attemptedAt": "2026-12-16T20:39:22.237Z",
-      "lastSuccessfulAt": "2026-12-16T20:39:22.237Z",
+      "attemptedAt": "2026-12-17T19:14:14.839Z",
+      "lastSuccessfulAt": "2026-12-17T19:14:14.839Z",
       "status": "ok",
       "items": [
+        {
+          "title": "Save up to 90% this holiday season!",
+          "excerpt": "Official publisher announcement. Open the source for the full patch notes, event rules, and platform details.",
+          "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463731347",
+          "publishedAt": "2026-12-17T18:00:48.000Z",
+          "start": null,
+          "end": null,
+          "id": "bb2e933816bb0fe9"
+        },
         {
           "title": "Freeze For All Is Back",
           "excerpt": "Official publisher announcement. Open the source for the full patch notes, event rules, and platform details.",
@@ -816,23 +825,86 @@
           "start": null,
           "end": null,
           "id": "d783cdd1fd6e56fd"
-        },
+        }
+      ]
+    },
+    "overwatch2": {
+      "name": "Overwatch 2",
+      "source": "https://store.steampowered.com/news/app/2357570",
+      "attemptedAt": "2026-12-17T19:14:14.839Z",
+      "lastSuccessfulAt": "2026-12-17T19:14:14.839Z",
+      "status": "ok",
+      "items": [
         {
-          "title": "Operation Vital Signal Is Live",
+          "title": "Welcome to Winter Wanderland",
           "excerpt": "Official publisher announcement. Open the source for the full patch notes, event rules, and platform details.",
-          "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1850460853004016",
-          "publishedAt": "2026-12-01T16:00:33.000Z",
+          "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567593100",
+          "publishedAt": "2026-12-08T21:38:45.000Z",
           "start": null,
           "end": null,
-          "id": "4bff1ec5b6a7aba9"
+          "id": "75be04ae3cba1372"
+        },
+        {
+          "title": "Shot in the Dark | Hudson Hero Trailer",
+          "excerpt": "Official publisher announcement. Open the source for the full patch notes, event rules, and platform details.",
+          "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567593097",
+          "publishedAt": "2026-12-08T21:38:02.000Z",
+          "start": null,
+          "end": null,
+          "id": "501bf2cbf0d4f7ce"
+        },
+        {
+          "title": "Overwatch Reign of Talon - Season 6: Chasing Shadows Now Live",
+          "excerpt": "Official publisher announcement. Open the source for the full patch notes, event rules, and platform details.",
+          "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567592703",
+          "publishedAt": "2026-12-08T19:05:09.000Z",
+          "start": null,
+          "end": null,
+          "id": "142326a98d0ea9bb"
+        }
+      ]
+    },
+    "destiny2": {
+      "name": "Destiny 2",
+      "source": "https://store.steampowered.com/news/app/1085660",
+      "attemptedAt": "2026-12-17T19:14:14.839Z",
+      "lastSuccessfulAt": "2026-12-17T19:14:14.839Z",
+      "status": "ok",
+      "items": [
+        {
+          "title": "Bungie Community Update – October 2026",
+          "excerpt": "Official publisher announcement. Open the source for the full patch notes, event rules, and platform details.",
+          "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1847920302235355",
+          "publishedAt": "2026-10-29T16:00:32.000Z",
+          "start": null,
+          "end": null,
+          "id": "40fd1887ef490549"
+        },
+        {
+          "title": "This Week in Destiny – 06/18/2026",
+          "excerpt": "Official publisher announcement. Open the source for the full patch notes, event rules, and platform details.",
+          "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1835871199305217",
+          "publishedAt": "2026-06-18T18:48:49.000Z",
+          "start": null,
+          "end": null,
+          "id": "209f59c2837e759c"
+        },
+        {
+          "title": "This Week In Destiny - 06/11/2026",
+          "excerpt": "Official publisher announcement. Open the source for the full patch notes, event rules, and platform details.",
+          "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1835236783561593",
+          "publishedAt": "2026-06-11T19:37:08.000Z",
+          "start": null,
+          "end": null,
+          "id": "000bc0a40493ef52"
         }
       ]
     },
     "leagueoflegends": {
       "name": "League of Legends",
       "source": "https://www.leagueoflegends.com/en-us/",
-      "attemptedAt": "2026-12-16T20:39:22.237Z",
-      "lastSuccessfulAt": "2026-12-16T20:39:22.237Z",
+      "attemptedAt": "2026-12-17T19:14:14.839Z",
+      "lastSuccessfulAt": "2026-12-17T19:14:14.839Z",
       "status": "ok",
       "items": [
         {
@@ -864,47 +936,11 @@
         }
       ]
     },
-    "dota2": {
-      "name": "Dota 2",
-      "source": "https://store.steampowered.com/news/app/570",
-      "attemptedAt": "2026-12-16T20:39:22.237Z",
-      "lastSuccessfulAt": "2026-12-16T20:39:22.237Z",
-      "status": "ok",
-      "items": [
-        {
-          "title": "NEW HERO: BEX & BOGG",
-          "excerpt": "Official publisher announcement. Open the source for the full patch notes, event rules, and platform details.",
-          "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137112094",
-          "publishedAt": "2026-12-09T22:08:52.000Z",
-          "start": null,
-          "end": null,
-          "id": "7736f046d1d4d9ce"
-        },
-        {
-          "title": "Dota 2 Update - 12/7/2026",
-          "excerpt": "Official publisher announcement. Open the source for the full patch notes, event rules, and platform details.",
-          "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567589435",
-          "publishedAt": "2026-12-07T23:52:43.000Z",
-          "start": null,
-          "end": null,
-          "id": "b9113ccd53fd4d7c"
-        },
-        {
-          "title": "The Dark Carnival Returns: Cosmic Chaos is Here",
-          "excerpt": "Official publisher announcement. Open the source for the full patch notes, event rules, and platform details.",
-          "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567570780",
-          "publishedAt": "2026-12-03T00:25:01.000Z",
-          "start": null,
-          "end": null,
-          "id": "ada8e60da8ebf2f1"
-        }
-      ]
-    },
     "warframe": {
       "name": "Warframe",
       "source": "https://store.steampowered.com/news/app/230410",
-      "attemptedAt": "2026-12-16T20:39:22.237Z",
-      "lastSuccessfulAt": "2026-12-16T20:39:22.237Z",
+      "attemptedAt": "2026-12-17T19:14:14.839Z",
+      "lastSuccessfulAt": "2026-12-17T19:14:14.839Z",
       "status": "ok",
       "items": [
         {
@@ -939,10 +975,19 @@
     "thefinals": {
       "name": "THE FINALS",
       "source": "https://store.steampowered.com/news/app/2073850",
-      "attemptedAt": "2026-12-16T20:39:22.237Z",
-      "lastSuccessfulAt": "2026-12-16T20:39:22.237Z",
+      "attemptedAt": "2026-12-17T19:14:14.839Z",
+      "lastSuccessfulAt": "2026-12-17T19:14:14.839Z",
       "status": "ok",
       "items": [
+        {
+          "title": "Update 12.8.0",
+          "excerpt": "Official publisher announcement. Open the source for the full patch notes, event rules, and platform details.",
+          "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463728594",
+          "publishedAt": "2026-12-17T10:01:13.000Z",
+          "start": null,
+          "end": null,
+          "id": "314be039cf54c8ff"
+        },
         {
           "title": "Hotfix 12.7.1",
           "excerpt": "Official publisher announcement. Open the source for the full patch notes, event rules, and platform details.",
@@ -960,61 +1005,25 @@
           "start": null,
           "end": null,
           "id": "6a8d7907bae309f5"
-        },
-        {
-          "title": "Update 12.6.0",
-          "excerpt": "Official publisher announcement. Open the source for the full patch notes, event rules, and platform details.",
-          "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567572273",
-          "publishedAt": "2026-12-03T09:59:19.000Z",
-          "start": null,
-          "end": null,
-          "id": "8fa95bf12fee61c5"
-        }
-      ]
-    },
-    "destiny2": {
-      "name": "Destiny 2",
-      "source": "https://store.steampowered.com/news/app/1085660",
-      "attemptedAt": "2026-12-16T20:39:22.237Z",
-      "lastSuccessfulAt": "2026-12-16T20:39:22.237Z",
-      "status": "ok",
-      "items": [
-        {
-          "title": "Bungie Community Update – October 2026",
-          "excerpt": "Official publisher announcement. Open the source for the full patch notes, event rules, and platform details.",
-          "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1847920302235355",
-          "publishedAt": "2026-10-29T16:00:32.000Z",
-          "start": null,
-          "end": null,
-          "id": "40fd1887ef490549"
-        },
-        {
-          "title": "This Week in Destiny – 06/18/2026",
-          "excerpt": "Official publisher announcement. Open the source for the full patch notes, event rules, and platform details.",
-          "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1835871199305217",
-          "publishedAt": "2026-06-18T18:48:49.000Z",
-          "start": null,
-          "end": null,
-          "id": "209f59c2837e759c"
-        },
-        {
-          "title": "This Week In Destiny - 06/11/2026",
-          "excerpt": "Official publisher announcement. Open the source for the full patch notes, event rules, and platform details.",
-          "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1835236783561593",
-          "publishedAt": "2026-06-11T19:37:08.000Z",
-          "start": null,
-          "end": null,
-          "id": "000bc0a40493ef52"
         }
       ]
     },
     "marvelrivals": {
       "name": "Marvel Rivals",
       "source": "https://store.steampowered.com/news/app/2767030",
-      "attemptedAt": "2026-12-16T20:39:22.237Z",
-      "lastSuccessfulAt": "2026-12-16T20:39:22.237Z",
+      "attemptedAt": "2026-12-17T19:14:14.839Z",
+      "lastSuccessfulAt": "2026-12-17T19:14:14.839Z",
       "status": "ok",
       "items": [
+        {
+          "title": "Marvel Rivals Version 20261217 Patch Notes",
+          "excerpt": "Official publisher announcement. Open the source for the full patch notes, event rules, and platform details.",
+          "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463728175",
+          "publishedAt": "2026-12-17T07:53:34.000Z",
+          "start": null,
+          "end": null,
+          "id": "264b045900bab67f"
+        },
         {
           "title": "Season 11.5: Dracula Joins the Roster // Dev Vision Vol. 24 | Marvel Rivals",
           "excerpt": "Official publisher announcement. Open the source for the full patch notes, event rules, and platform details.",
@@ -1032,59 +1041,14 @@
           "start": null,
           "end": null,
           "id": "27e741581a208860"
-        },
-        {
-          "title": "Marvel Rivals Version 20261211 Balance Post",
-          "excerpt": "Official publisher announcement. Open the source for the full patch notes, event rules, and platform details.",
-          "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137113921",
-          "publishedAt": "2026-12-10T10:13:25.000Z",
-          "start": null,
-          "end": null,
-          "id": "3f8d0b7a22a63f49"
-        }
-      ]
-    },
-    "teamfortress2": {
-      "name": "Team Fortress 2",
-      "source": "https://store.steampowered.com/news/app/440",
-      "attemptedAt": "2026-12-16T20:39:22.237Z",
-      "lastSuccessfulAt": "2026-12-16T20:39:22.237Z",
-      "status": "ok",
-      "items": [
-        {
-          "title": "Team Fortress 2 Update Released",
-          "excerpt": "Official publisher announcement. Open the source for the full patch notes, event rules, and platform details.",
-          "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463722683",
-          "publishedAt": "2026-12-16T01:40:15.000Z",
-          "start": null,
-          "end": null,
-          "id": "cec77f9582a626ae"
-        },
-        {
-          "title": "Team Fortress 2 Update Released",
-          "excerpt": "Official publisher announcement. Open the source for the full patch notes, event rules, and platform details.",
-          "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137121631",
-          "publishedAt": "2026-12-11T23:29:21.000Z",
-          "start": null,
-          "end": null,
-          "id": "1b1a20ac0ba362ae"
-        },
-        {
-          "title": "Team Fortress 2 Update Released",
-          "excerpt": "Official publisher announcement. Open the source for the full patch notes, event rules, and platform details.",
-          "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137116521",
-          "publishedAt": "2026-12-10T22:50:24.000Z",
-          "start": null,
-          "end": null,
-          "id": "c0e547987709d746"
         }
       ]
     },
     "haloinfinite": {
       "name": "Halo Infinite",
       "source": "https://store.steampowered.com/news/app/1240440",
-      "attemptedAt": "2026-12-16T20:39:22.237Z",
-      "lastSuccessfulAt": "2026-12-16T20:39:22.237Z",
+      "attemptedAt": "2026-12-17T19:14:14.839Z",
+      "lastSuccessfulAt": "2026-12-17T19:14:14.839Z",
       "status": "ok",
       "items": [
         {
@@ -1119,8 +1083,8 @@
     "brawlhalla": {
       "name": "Brawlhalla",
       "source": "https://store.steampowered.com/news/app/291550",
-      "attemptedAt": "2026-12-16T20:39:22.237Z",
-      "lastSuccessfulAt": "2026-12-16T20:39:22.237Z",
+      "attemptedAt": "2026-12-17T19:14:14.839Z",
+      "lastSuccessfulAt": "2026-12-17T19:14:14.839Z",
       "status": "ok",
       "items": [
         {
@@ -1152,11 +1116,47 @@
         }
       ]
     },
+    "teamfortress2": {
+      "name": "Team Fortress 2",
+      "source": "https://store.steampowered.com/news/app/440",
+      "attemptedAt": "2026-12-17T19:14:14.839Z",
+      "lastSuccessfulAt": "2026-12-17T19:14:14.839Z",
+      "status": "ok",
+      "items": [
+        {
+          "title": "Team Fortress 2 Update Released",
+          "excerpt": "Official publisher announcement. Open the source for the full patch notes, event rules, and platform details.",
+          "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463722683",
+          "publishedAt": "2026-12-16T01:40:15.000Z",
+          "start": null,
+          "end": null,
+          "id": "cec77f9582a626ae"
+        },
+        {
+          "title": "Team Fortress 2 Update Released",
+          "excerpt": "Official publisher announcement. Open the source for the full patch notes, event rules, and platform details.",
+          "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137121631",
+          "publishedAt": "2026-12-11T23:29:21.000Z",
+          "start": null,
+          "end": null,
+          "id": "1b1a20ac0ba362ae"
+        },
+        {
+          "title": "Team Fortress 2 Update Released",
+          "excerpt": "Official publisher announcement. Open the source for the full patch notes, event rules, and platform details.",
+          "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137116521",
+          "publishedAt": "2026-12-10T22:50:24.000Z",
+          "start": null,
+          "end": null,
+          "id": "c0e547987709d746"
+        }
+      ]
+    },
     "pathofexile2": {
       "name": "Path of Exile 2",
       "source": "https://store.steampowered.com/news/app/2694490",
-      "attemptedAt": "2026-12-16T20:39:22.237Z",
-      "lastSuccessfulAt": "2026-12-16T20:39:22.237Z",
+      "attemptedAt": "2026-12-17T19:14:14.839Z",
+      "lastSuccessfulAt": "2026-12-17T19:14:14.839Z",
       "status": "ok",
       "items": [
         {
@@ -1188,11 +1188,47 @@
         }
       ]
     },
+    "warthunder": {
+      "name": "War Thunder",
+      "source": "https://store.steampowered.com/news/app/236390",
+      "attemptedAt": "2026-12-17T19:14:14.839Z",
+      "lastSuccessfulAt": "2026-12-17T19:14:14.839Z",
+      "status": "ok",
+      "items": [
+        {
+          "title": "Update 2.63.0.15",
+          "excerpt": "Official publisher announcement. Open the source for the full patch notes, event rules, and platform details.",
+          "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463729669",
+          "publishedAt": "2026-12-17T14:02:28.000Z",
+          "start": null,
+          "end": null,
+          "id": "addd3f614ac2c778"
+        },
+        {
+          "title": "The Snowman for Silver Lions!",
+          "excerpt": "Official publisher announcement. Open the source for the full patch notes, event rules, and platform details.",
+          "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463729661",
+          "publishedAt": "2026-12-17T14:00:58.000Z",
+          "start": null,
+          "end": null,
+          "id": "9973f6701afae308"
+        },
+        {
+          "title": "The In-Game Winter Sale in War Thunder!",
+          "excerpt": "Official publisher announcement. Open the source for the full patch notes, event rules, and platform details.",
+          "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463728866",
+          "publishedAt": "2026-12-17T11:09:34.000Z",
+          "start": null,
+          "end": null,
+          "id": "ed59bb2a18507d8e"
+        }
+      ]
+    },
     "worldoftanks": {
       "name": "World of Tanks",
       "source": "https://store.steampowered.com/news/app/1407200",
-      "attemptedAt": "2026-12-16T20:39:22.237Z",
-      "lastSuccessfulAt": "2026-12-16T20:39:22.237Z",
+      "attemptedAt": "2026-12-17T19:14:14.839Z",
+      "lastSuccessfulAt": "2026-12-17T19:14:14.839Z",
       "status": "ok",
       "items": [
         {
@@ -1227,10 +1263,19 @@
     "worldofwarships": {
       "name": "World of Warships",
       "source": "https://store.steampowered.com/news/app/552990",
-      "attemptedAt": "2026-12-16T20:39:22.237Z",
-      "lastSuccessfulAt": "2026-12-16T20:39:22.237Z",
+      "attemptedAt": "2026-12-17T19:14:14.839Z",
+      "lastSuccessfulAt": "2026-12-17T19:14:14.839Z",
       "status": "ok",
       "items": [
+        {
+          "title": "Join the Holiday Stream!",
+          "excerpt": "Official publisher announcement. Open the source for the full patch notes, event rules, and platform details.",
+          "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463729900",
+          "publishedAt": "2026-12-17T14:46:58.000Z",
+          "start": null,
+          "end": null,
+          "id": "e6c6d52f2b0236d4"
+        },
         {
           "title": "Don't forget to join Secret Santa!",
           "excerpt": "Official publisher announcement. Open the source for the full patch notes, event rules, and platform details.",
@@ -1248,95 +1293,34 @@
           "start": null,
           "end": null,
           "id": "33ec6da2b37b96ef"
-        },
-        {
-          "title": "Work in Progress: Update 16.0",
-          "excerpt": "Official publisher announcement. Open the source for the full patch notes, event rules, and platform details.",
-          "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137114925",
-          "publishedAt": "2026-12-10T15:07:33.000Z",
-          "start": null,
-          "end": null,
-          "id": "9345050663b266bb"
         }
       ]
     },
-    "warthunder": {
-      "name": "War Thunder",
-      "source": "https://store.steampowered.com/news/app/236390",
-      "attemptedAt": "2026-12-16T20:39:22.237Z",
-      "lastSuccessfulAt": "2026-12-16T20:39:22.237Z",
+    "genshin": {
+      "name": "Genshin Impact",
+      "source": "https://genshin.hoyoverse.com/",
+      "attemptedAt": "2026-12-17T19:14:14.839Z",
+      "lastSuccessfulAt": "2026-12-17T19:14:14.839Z",
       "status": "ok",
       "items": [
         {
-          "title": "Vehicles, Decals and Decorations Await You in the New Year’s Action Movie Event!",
-          "excerpt": "Official publisher announcement. Open the source for the full patch notes, event rules, and platform details.",
-          "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463724759",
-          "publishedAt": "2026-12-16T14:03:06.000Z",
+          "title": "Genshin Impact — store release notes",
+          "excerpt": "Version 7.3 \"The World She Loves\" is now available! [New Characters] Anastasya, Danica [New Story] New Archon Quests",
+          "publishedAt": "2026-12-02T00:00:00.000Z",
+          "publishedDateOnly": true,
+          "publishedLabel": "Store updated",
+          "url": "https://genshin.hoyoverse.com/",
           "start": null,
           "end": null,
-          "id": "92750ce5d90c2e08"
-        },
-        {
-          "title": "Meet the “Spectre 35” Major Update!",
-          "excerpt": "Official publisher announcement. Open the source for the full patch notes, event rules, and platform details.",
-          "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463723805",
-          "publishedAt": "2026-12-16T09:22:40.000Z",
-          "start": null,
-          "end": null,
-          "id": "f1c3c595aae8feb2"
-        },
-        {
-          "title": "Fair Play: December 2026",
-          "excerpt": "Official publisher announcement. Open the source for the full patch notes, event rules, and platform details.",
-          "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137134235",
-          "publishedAt": "2026-12-15T16:31:28.000Z",
-          "start": null,
-          "end": null,
-          "id": "edf80369a07e879e"
-        }
-      ]
-    },
-    "eldenring": {
-      "name": "ELDEN RING",
-      "source": "https://store.steampowered.com/news/app/1245620",
-      "attemptedAt": "2026-12-16T20:39:22.237Z",
-      "lastSuccessfulAt": "2026-12-16T20:39:22.237Z",
-      "status": "ok",
-      "items": [
-        {
-          "title": "Alexander, Warrior Jar Artisan Keycap has arrived!",
-          "excerpt": "Official publisher announcement. Open the source for the full patch notes, event rules, and platform details.",
-          "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1847920302237841",
-          "publishedAt": "2026-10-30T09:39:00.000Z",
-          "start": null,
-          "end": null,
-          "id": "c9c1b9015b54818f"
-        },
-        {
-          "title": "STARSCOURGE RADAHN JOINS THE ELDEN RING FIGUARTS MINI SERIES",
-          "excerpt": "Official publisher announcement. Open the source for the full patch notes, event rules, and platform details.",
-          "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1845383656393031",
-          "publishedAt": "2026-10-05T10:00:24.000Z",
-          "start": null,
-          "end": null,
-          "id": "b147ae1ba7854b7d"
-        },
-        {
-          "title": "New Elden Ring Mini Replicas Arrive: Malenia, Messmer & Wylder",
-          "excerpt": "Official publisher announcement. Open the source for the full patch notes, event rules, and platform details.",
-          "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1842846814452378",
-          "publishedAt": "2026-09-07T07:25:52.000Z",
-          "start": null,
-          "end": null,
-          "id": "29f5a9ec5d208549"
+          "id": "0b9a92ce77b405ea"
         }
       ]
     },
     "naraka": {
       "name": "NARAKA: BLADEPOINT",
       "source": "https://store.steampowered.com/news/app/1203220",
-      "attemptedAt": "2026-12-16T20:39:22.237Z",
-      "lastSuccessfulAt": "2026-12-16T20:39:22.237Z",
+      "attemptedAt": "2026-12-17T19:14:14.839Z",
+      "lastSuccessfulAt": "2026-12-17T19:14:14.839Z",
       "status": "ok",
       "items": [
         {
@@ -1368,23 +1352,39 @@
         }
       ]
     },
-    "genshin": {
-      "name": "Genshin Impact",
-      "source": "https://genshin.hoyoverse.com/",
-      "attemptedAt": "2026-12-16T20:39:22.237Z",
-      "lastSuccessfulAt": "2026-12-16T20:39:22.237Z",
+    "eldenring": {
+      "name": "ELDEN RING",
+      "source": "https://store.steampowered.com/news/app/1245620",
+      "attemptedAt": "2026-12-17T19:14:14.839Z",
+      "lastSuccessfulAt": "2026-12-17T19:14:14.839Z",
       "status": "ok",
       "items": [
         {
-          "title": "Genshin Impact — store release notes",
-          "excerpt": "Version 7.3 \"The World She Loves\" is now available! [New Characters] Anastasya, Danica [New Story] New Archon Quests",
-          "publishedAt": "2026-12-02T00:00:00.000Z",
-          "publishedDateOnly": true,
-          "publishedLabel": "Store updated",
-          "url": "https://genshin.hoyoverse.com/",
+          "title": "Alexander, Warrior Jar Artisan Keycap has arrived!",
+          "excerpt": "Official publisher announcement. Open the source for the full patch notes, event rules, and platform details.",
+          "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1847920302237841",
+          "publishedAt": "2026-10-30T09:39:00.000Z",
           "start": null,
           "end": null,
-          "id": "0b9a92ce77b405ea"
+          "id": "c9c1b9015b54818f"
+        },
+        {
+          "title": "STARSCOURGE RADAHN JOINS THE ELDEN RING FIGUARTS MINI SERIES",
+          "excerpt": "Official publisher announcement. Open the source for the full patch notes, event rules, and platform details.",
+          "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1845383656393031",
+          "publishedAt": "2026-10-05T10:00:24.000Z",
+          "start": null,
+          "end": null,
+          "id": "b147ae1ba7854b7d"
+        },
+        {
+          "title": "New Elden Ring Mini Replicas Arrive: Malenia, Messmer & Wylder",
+          "excerpt": "Official publisher announcement. Open the source for the full patch notes, event rules, and platform details.",
+          "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1842846814452378",
+          "publishedAt": "2026-09-07T07:25:52.000Z",
+          "start": null,
+          "end": null,
+          "id": "29f5a9ec5d208549"
         }
       ]
     }
